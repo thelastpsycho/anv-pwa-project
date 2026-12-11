@@ -1,14 +1,18 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, computed, onMounted } from "vue";
+import Skeleton from "@/components/ui/Skeleton.vue";
+import SmartImage from "@/components/ui/SmartImage.vue";
+import { asList } from "@/utils/text";
 import PageHeader from "@/components/PageHeader.vue";
-import SakantiLogo from "@/assets/Sakanti Spa.svg";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/config/firebase";
 import type { WellnessService } from "@/types/wellness";
 import { trackEvent } from '@/utils/analytics';
 
-const isLoaded = ref(false);
+const loading = ref(true);
 const wellnessServices = ref<WellnessService[]>([]);
+const featured = computed(() => wellnessServices.value.filter((s) => s.hasBooking));
+const others = computed(() => wellnessServices.value.filter((s) => !s.hasBooking));
 
 async function loadServices() {
   try {
@@ -19,6 +23,8 @@ async function loadServices() {
     })) as unknown as WellnessService[];
   } catch (error) {
     console.error("Error loading wellness services:", error);
+  } finally {
+    loading.value = false;
   }
 }
 
@@ -28,114 +34,96 @@ function handleBookNow(serviceName: string) {
 }
 
 onMounted(() => {
-  setTimeout(() => {
-    isLoaded.value = true;
-  }, 100);
   loadServices();
 });
 </script>
 
 <template>
-  <div class="wellness min-h-screen bg-white dark:bg-gray-900">
+  <div class="wellness pb-6">
     <PageHeader title="Wellness & Spa" />
 
-    <div
-class="px-4 pb-12 space-y-6"
-      :class="[
-        'opacity-0 translate-y-5 transition-all duration-600 ease-out',
-        isLoaded ? 'opacity-100 translate-y-0' : '',
-      ]"
-    >
-      <!-- Featured Service (Sakanti Spa) -->
-      <!-- <div v-if="wellnessServices[0]" class="relative overflow-hidden rounded-2xl shadow-sm">
-        <div class="relative h-[300px]">
-          <img
-            :src="wellnessServices[0].image"
-            :alt="wellnessServices[0].title"
-            class="w-full h-full object-cover"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-          <div class="absolute bottom-0 left-0 p-6 w-full">
-            <img
-              :src="SakantiLogo"
-              alt="Sakanti Spa Logo"
-              class="h-16 mb-4 dark:invert"
-            />
-            <p class="text-white text-sm mb-4">{{ wellnessServices[0].description }}</p>
-            <button
-              @click="handleBookNow('Sakanti Spa')"
-              class="bg-white !text-[#3d5a64] px-6 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
-            >
-              Book Treatment
-            </button>
+    <div class="space-y-4 pt-4">
+      <!-- Loading -->
+      <template v-if="loading">
+        <div class="mx-4 overflow-hidden rounded-2xl bg-white dark:bg-gray-800">
+          <Skeleton class="h-[190px] w-full" />
+          <div class="space-y-2 p-4">
+            <Skeleton class="h-6 w-1/2 rounded" />
+            <Skeleton class="h-4 w-full rounded" />
+            <Skeleton class="h-4 w-3/4 rounded" />
+            <Skeleton class="mt-3 h-[50px] w-full rounded-[14px]" />
           </div>
         </div>
-      </div> -->
+        <div class="mx-4 flex items-center gap-3.5 rounded-2xl bg-white p-3.5 dark:bg-gray-800">
+          <Skeleton class="h-[72px] w-[72px] flex-shrink-0 rounded-xl" />
+          <div class="flex-1 space-y-2"><Skeleton class="h-5 w-2/3 rounded" /><Skeleton class="h-4 w-full rounded" /></div>
+        </div>
+      </template>
 
-      <!-- Other Wellness Services -->
-      <div class="grid grid-cols-1 gap-6">
-        <div
-          v-for="service in wellnessServices.slice(1)"
+      <template v-else>
+        <!-- Bookable services: full cards -->
+        <article
+          v-for="service in featured"
           :key="service.id"
-          class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700"
+          class="mx-4 overflow-hidden rounded-2xl bg-white dark:bg-gray-800"
         >
-          <div class="relative h-48">
-            <img
-              :src="service.image"
-              :alt="service.title"
-              class="w-full h-full object-cover"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-            <div class="absolute bottom-4 left-4">
-              <h3 class="text-white font-medium text-lg">{{ service.title }}</h3>
-            </div>
+          <SmartImage :src="service.image" :alt="service.title" class="h-[190px] w-full" eager />
+          <div class="p-4">
+            <h2 class="text-2xl font-bold">{{ service.title }}</h2>
+            <p class="mt-2 text-[15px] leading-relaxed text-anvaya-ink/90 dark:text-gray-300">{{ service.description }}</p>
+            <p
+              v-for="(info, i) in asList(service.additionalInfo)"
+              :key="i"
+              class="mt-2 text-[13px] italic leading-relaxed text-anvaya-ink/90 dark:text-gray-300"
+            >
+              {{ info }}
+            </p>
           </div>
-
-          <div class="p-4 space-y-4">
-            <div class="space-y-2">
-              <template v-if="service.additionalInfo">
-                <p
-                  v-for="(info, index) in service.additionalInfo"
-                  :key="index"
-                  class="text-anvaya-blue dark:text-anvaya-light text-sm italic"
-                >
-                  {{ info }}
-                </p>
-              </template>
-
-              <p class="text-anvaya-ink/90 dark:text-gray-300 text-sm">
-                {{ service.description }}
-              </p>
-            </div>
-
-            <div class="flex items-center text-anvaya-blue dark:text-anvaya-light text-sm">
-              <i class="mdi mdi-clock-outline mr-2"></i>
-              <span>{{ service.operatingHours }}</span>
-            </div>
-
+          <div v-if="service.operatingHours" class="flex min-h-[50px] items-center gap-3 border-t border-anvaya-ink/10 px-4">
+            <i class="mdi mdi-clock-outline text-xl opacity-90"></i>
+            <span class="flex-1 text-base">Open daily</span>
+            <span class="text-[15px]">{{ service.operatingHours }}</span>
+          </div>
+          <div class="px-4 pb-4 pt-1">
             <button
-              v-if="service.hasBooking"
-              class="w-full py-3 bg-anvaya-blue/10 dark:bg-anvaya-light/10 text-anvaya-blue dark:text-anvaya-light rounded-lg hover:bg-anvaya-blue/20 dark:hover:bg-anvaya-light/20 transition-colors font-medium text-sm"
+              type="button"
+              class="h-[50px] w-full rounded-[14px] bg-anvaya-ink text-base font-semibold text-white"
               @click="handleBookNow(service.title)"
             >
-              Book Session
+              Book a treatment
             </button>
           </div>
-        </div>
-      </div>
+        </article>
+
+        <!-- Everything else: compact rows -->
+        <template v-if="others.length">
+          <h2 class="px-5 pt-1 text-[13px] font-semibold uppercase tracking-wide">
+            {{ featured.length ? "Also in wellness" : "Wellness" }}
+          </h2>
+          <div class="mx-4 overflow-hidden rounded-2xl bg-white dark:bg-gray-800">
+            <div
+              v-for="(service, i) in others"
+              :key="service.id"
+              class="flex gap-3.5 p-3.5"
+              :class="i < others.length - 1 ? 'border-b border-anvaya-ink/10' : ''"
+            >
+              <SmartImage :src="service.image" :alt="service.title" class="h-[72px] w-[72px] flex-shrink-0 rounded-xl" />
+              <div class="min-w-0 flex-1">
+                <h3 class="text-[17px] font-bold">{{ service.title }}</h3>
+                <p class="mt-0.5 text-sm leading-snug text-anvaya-ink/90 dark:text-gray-300">{{ service.description }}</p>
+                <p v-if="service.operatingHours" class="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold">
+                  <i class="mdi mdi-clock-outline"></i>{{ service.operatingHours }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <p v-if="!featured.length && !others.length" class="px-6 py-10 text-center text-[15px]">
+          Wellness information is not available right now.
+        </p>
+      </template>
     </div>
   </div>
 </template>
 
-<style scoped>
-.wellness {
-  background-image: linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px),
-                    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.dark .wellness {
-  background-image: linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px),
-                    linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px);
-}
-</style>

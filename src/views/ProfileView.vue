@@ -1,127 +1,98 @@
 <template>
-  <div
-    class="profile min-h-screen bg-white dark:bg-gray-900"
-    :class="[
-      'opacity-0 translate-y-5 transition-all duration-600 ease-out',
-      isLoaded ? 'opacity-100 translate-y-0' : '',
-    ]"
-  >
-    <div class="p-4">
-      <PageHeader title="Guest Login" />
+  <div class="profile pb-6">
+    <PageHeader title="Profile" />
 
-      <div v-if="!authStore.isAuthenticated" class="mt-8">
-        <!-- Login Form -->
-        <div class="max-w-sm mx-auto">
-          <form class="space-y-4" @submit.prevent="handleLogin">
-            <div class="relative">
-              <div class="relative">
-                <i
-                  class="mdi mdi-door-closed absolute left-3 top-2.5 text-anvaya-blue/60 dark:text-anvaya-light/60 text-xl"
-                ></i>
-                <input
-                  v-model="roomNumber"
-                  type="text"
-                  class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-anvaya-ink/10 dark:border-gray-700 focus:outline-none focus:border-anvaya-blue/30 dark:focus:border-anvaya-light/30 bg-white/50 dark:bg-gray-800/50 text-anvaya-blue dark:text-anvaya-light"
-                  placeholder="Enter room number"
-                />
-              </div>
-            </div>
+    <!-- Signed out -->
+    <div v-if="!authStore.isAuthenticated" class="flex flex-col items-center pt-7">
+      <div class="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-anvaya-ink text-white">
+        <i class="mdi mdi-door text-4xl"></i>
+      </div>
+      <h2 class="mt-3.5 text-2xl font-bold">Your stay</h2>
+      <p class="mx-8 mt-1.5 text-center text-[15px] leading-relaxed">
+        Sign in with your room number and password. Need your login? Contact the front desk or dial Extension 0.
+      </p>
 
-            <div class="relative">
-              <div class="relative">
-                <i
-                  class="mdi mdi-lock-outline absolute left-3 top-2.5 text-anvaya-blue/60 text-xl"
-                ></i>
-                <input
-                  v-model="password"
-                  :type="showPassword ? 'text' : 'password'"
-                  class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-anvaya-ink/10 dark:border-gray-700 focus:outline-none focus:border-anvaya-blue/30 dark:focus:border-anvaya-light/30 bg-white/50 dark:bg-gray-800/50 text-anvaya-blue dark:text-anvaya-light"
-                  placeholder="Enter password"
-                />
-                <button
-                  type="button"
-                  class="absolute right-3 top-2.5 text-anvaya-blue/60 hover:text-anvaya-blue"
-                  @click="togglePassword"
-                >
-                  <i
-                    :class="[
-                      'mdi text-xl',
-                      showPassword ? 'mdi-eye-off-outline' : 'mdi-eye-outline',
-                    ]"
-                  ></i>
-                </button>
-              </div>
-            </div>
-
-            <p
-              v-if="error"
-              class="text-red-500 text-sm bg-red-50 p-3 rounded-lg flex items-start gap-2"
-            >
-              <i class="mdi mdi-alert-circle text-lg mt-0.5"></i>
-              <span>{{ error }}</span>
-            </p>
-
+      <form class="mt-5 w-full" @submit.prevent="handleLogin">
+        <div class="mx-4 overflow-hidden rounded-2xl bg-white dark:bg-gray-800">
+          <label class="flex min-h-[52px] items-center gap-3 border-b border-anvaya-ink/10 px-4">
+            <i class="mdi mdi-door-closed text-xl"></i>
+            <span class="sr-only">Room number</span>
+            <input
+              v-model="roomNumber"
+              type="text"
+              inputmode="numeric"
+              autocomplete="username"
+              placeholder="Room number"
+              class="flex-1 bg-transparent text-base outline-none placeholder:text-anvaya-ink/60 dark:text-gray-100"
+            />
+          </label>
+          <label class="flex min-h-[52px] items-center gap-3 pl-4 pr-1">
+            <i class="mdi mdi-lock-outline text-xl"></i>
+            <span class="sr-only">Password</span>
+            <input
+              v-model="password"
+              :type="showPassword ? 'text' : 'password'"
+              autocomplete="current-password"
+              placeholder="Password"
+              class="flex-1 bg-transparent text-base outline-none placeholder:text-anvaya-ink/60 dark:text-gray-100"
+            />
             <button
-              type="submit"
-              class="w-full py-3 bg-anvaya-blue/10 dark:bg-anvaya-light/10 text-anvaya-blue dark:text-anvaya-light rounded-lg hover:bg-anvaya-blue/20 dark:hover:bg-anvaya-light/20 transition-colors font-medium"
+              type="button"
+              class="flex h-11 w-11 items-center justify-center"
+              :aria-label="showPassword ? 'Hide password' : 'Show password'"
+              @click="togglePassword"
             >
-              <i class="mdi mdi-login"></i>
-              <span>Login</span>
+              <i :class="['mdi text-xl', showPassword ? 'mdi-eye-off-outline' : 'mdi-eye-outline']"></i>
             </button>
-          </form>
+          </label>
+        </div>
 
-          <div class="mt-8 text-center">
-            <div
-              class="bg-anvaya-blue/5 rounded-2xl p-4 flex items-start gap-3 text-left"
-            >
-              <i
-                class="mdi mdi-information text-anvaya-blue text-xl mt-0.5"
-              ></i>
-              <div>
-                <p class="text-sm text-anvaya-ink/90 leading-relaxed">
-                  For assistance with your login credentials, please contact our
-                  front desk or dial
-                  <span class="text-anvaya-blue font-medium">Extension 0</span>
-                  from your room phone.
-                </p>
-              </div>
-            </div>
-          </div>
+        <p v-if="error" role="alert" class="mx-4 mt-3 flex items-start gap-2 rounded-xl bg-red-50 p-3 text-sm text-red-700">
+          <i class="mdi mdi-alert-circle text-lg leading-none"></i><span>{{ error }}</span>
+        </p>
+
+        <div class="mx-4 mt-3.5">
+          <button type="submit" class="h-[50px] w-full rounded-[14px] bg-anvaya-ink text-base font-semibold text-white">
+            Sign in
+          </button>
+        </div>
+      </form>
+
+      <div class="mt-6 w-full">
+        <h3 class="px-5 pb-2 text-[13px] font-semibold uppercase tracking-wide">Need help?</h3>
+        <div class="mx-4 flex min-h-[50px] items-center gap-3 rounded-2xl bg-white px-4 dark:bg-gray-800">
+          <i class="mdi mdi-phone-outline text-xl"></i>
+          <span class="flex-1 text-base">Front desk</span>
+          <span class="text-[15px]">Ext. 0</span>
         </div>
       </div>
+    </div>
 
-      <!-- Logged In View -->
-      <div v-else class="mt-8 max-w-sm mx-auto">
-        <div
-          class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-anvaya-ink/10 dark:border-gray-700"
-        >
-          <div class="text-center mb-6">
-            <div
-              class="w-20 h-20 rounded-full bg-anvaya-blue/5 dark:bg-anvaya-light/5 flex items-center justify-center mx-auto mb-4"
-            >
-              <i
-                class="mdi mdi-account text-4xl text-anvaya-blue dark:text-anvaya-light"
-              ></i>
-            </div>
-            <h3
-              class="text-xl font-medium text-anvaya-blue dark:text-anvaya-light"
-            >
-              Room {{ authStore.roomNumber }}
-            </h3>
-            <p class="text-sm text-anvaya-ink/90 dark:text-gray-400 mt-1">
-              {{ authStore.credentials?.isAdmin ? "Administrator" : "Guest" }}
-            </p>
-          </div>
+    <!-- Signed in -->
+    <div v-else class="flex flex-col items-center pt-7">
+      <div class="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-anvaya-ink text-lg font-bold text-white">
+        {{ authStore.roomNumber }}
+      </div>
+      <h2 class="mt-3.5 text-2xl font-bold">Room {{ authStore.roomNumber }}</h2>
+      <p class="mt-1 text-[15px]">{{ authStore.credentials?.isAdmin ? "Administrator" : "Guest" }}</p>
 
-          <div class="space-y-3">
-            <button
-              class="w-full py-3 bg-anvaya-blue/10 dark:bg-anvaya-light/10 text-anvaya-blue dark:text-anvaya-light rounded-lg hover:bg-anvaya-blue/20 dark:hover:bg-anvaya-light/20 transition-colors font-medium flex items-center justify-center gap-2"
-              @click="handleLogout"
-            >
-              <i class="mdi mdi-logout"></i>
-              <span>Logout</span>
-            </button>
-          </div>
+      <div class="mt-6 w-full space-y-3.5">
+        <div class="mx-4 overflow-hidden rounded-2xl bg-white dark:bg-gray-800">
+          <router-link to="/chat" class="flex min-h-[50px] items-center gap-3 border-b border-anvaya-ink/10 px-4">
+            <i class="mdi mdi-chat-outline text-xl"></i><span class="flex-1 text-base">Chat with us</span><i class="mdi mdi-chevron-right text-xl opacity-60"></i>
+          </router-link>
+          <router-link to="/restaurant" class="flex min-h-[50px] items-center gap-3 px-4">
+            <i class="mdi mdi-silverware text-xl"></i><span class="flex-1 text-base">Reserve a table</span><i class="mdi mdi-chevron-right text-xl opacity-60"></i>
+          </router-link>
+        </div>
+        <div class="mx-4">
+          <button
+            type="button"
+            class="h-[50px] w-full rounded-[14px] bg-white text-base font-semibold text-red-700 dark:bg-gray-800 dark:text-red-400"
+            @click="handleLogout"
+          >
+            Sign out
+          </button>
         </div>
       </div>
     </div>
@@ -129,7 +100,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref } from "vue";
 import { useAuthStore } from "@/stores/auth";
 import PageHeader from "@/components/PageHeader.vue";
 import { useRouter, useRoute } from "vue-router";
@@ -139,21 +110,11 @@ const roomNumber = ref("");
 const password = ref("");
 const error = ref("");
 const showPassword = ref(false);
-const isLoaded = ref(false);
 const router = useRouter();
 const route = useRoute();
 
 // Capture the redirect path when the component is created
 const redirectPath = ref(route.query.redirect as string | undefined);
-
-onMounted(() => {
-  // Optional: Log to confirm the path is captured on component mount
-  console.log("[ProfileView] Component mounted. Current route query:", route.query);
-  console.log("[ProfileView] Redirect path captured:", redirectPath.value);
-  setTimeout(() => {
-    isLoaded.value = true;
-  }, 100);
-});
 
 const handleLogin = async () => {
   error.value = "";

@@ -1,126 +1,132 @@
 <template>
-  <div class="information px-4 pb-12 my-12">
+  <div class="information px-4 pb-6 pt-3.5">
     <PageHeader title="Information" />
 
-    <!-- Tabs -->
-    <div class="mb-6">
-      <div class="flex gap-2 overflow-x-auto pb-2">
-        <button
-          v-for="tab in tabs"
-          :key="tab.id"
-          :class="[
-            'px-4 py-2 rounded-lg text-sm whitespace-nowrap transition-colors',
-            activeTab === tab.id
-              ? 'bg-anvaya-blue text-white'
-              : 'bg-anvaya-blue/10 text-anvaya-blue hover:bg-anvaya-blue/20'
-          ]"
-          @click="handleTabClick(tab.id)"
-        >
-          {{ tab.label }}
-        </button>
-      </div>
-    </div>
+    <Segmented
+      :model-value="activeTab"
+      :options="tabs.filter((t) => t.id !== 'guide').map((t) => ({ value: t.id, label: t.short }))"
+      @update:model-value="handleTabClick"
+    />
 
     <!-- FAQ Tab Content -->
-    <div v-if="activeTab === 'faq'" class="space-y-6">
-      <!-- Search Bar -->
-      <div class="mb-4">
-        <div class="relative">
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="Search information..."
-            class="w-full px-4 py-2.5 pl-10 bg-white dark:bg-gray-800 rounded-2xl border border-anvaya-ink/10 dark:border-gray-700 focus:outline-none focus:border-anvaya-blue/30 dark:focus:border-anvaya-light/30 text-sm dark:text-anvaya-light"
-          />
-          <i class="mdi mdi-magnify absolute left-3.5 top-2.5 text-anvaya-blue/60 dark:text-anvaya-light/60 text-lg"></i>
-        </div>
+    <div v-if="activeTab === 'faq'" class="mt-3">
+      <label class="flex h-11 items-center gap-2 rounded-xl bg-white px-3 dark:bg-gray-800">
+        <i class="mdi mdi-magnify text-lg"></i>
+        <span class="sr-only">Search questions</span>
+        <input
+          v-model="searchQuery"
+          type="search"
+          placeholder="Search questions"
+          class="flex-1 bg-transparent text-base outline-none placeholder:text-anvaya-ink/60 dark:text-gray-100"
+        />
+      </label>
+
+      <h2 class="px-1 pb-2 pt-5 text-[13px] font-semibold uppercase tracking-wide">Frequently asked</h2>
+      <div class="overflow-hidden rounded-2xl bg-white dark:bg-gray-800">
+        <template v-if="loadingFaqs">
+          <div v-for="n in 5" :key="n" class="border-b border-anvaya-ink/10 px-4 py-4 last:border-0">
+            <Skeleton class="h-4 w-11/12 rounded" />
+            <Skeleton class="mt-2 h-4 w-2/3 rounded" />
+          </div>
+        </template>
+        <template v-else>
+          <div
+            v-for="(item, i) in filteredFAQs"
+            :key="item.id || i"
+            class="px-4"
+            :class="i < filteredFAQs.length - 1 ? 'border-b border-anvaya-ink/10' : ''"
+          >
+            <button
+              type="button"
+              class="flex min-h-[54px] w-full items-center gap-3 py-2.5 text-left"
+              :aria-expanded="openFaq === (item.id || String(i))"
+              @click="openFaq = openFaq === (item.id || String(i)) ? '' : item.id || String(i)"
+            >
+              <span class="flex-1 text-base leading-snug" :class="openFaq === (item.id || String(i)) ? 'font-bold' : 'font-medium'">
+                {{ item.question }}
+              </span>
+              <i class="mdi text-xl" :class="openFaq === (item.id || String(i)) ? 'mdi-chevron-up' : 'mdi-chevron-down'"></i>
+            </button>
+            <p
+              v-if="openFaq === (item.id || String(i))"
+              class="-mt-0.5 pb-3.5 text-[15px] leading-relaxed text-anvaya-ink/90 dark:text-gray-300"
+              v-html="linkify(item.answer)"
+            ></p>
+          </div>
+          <p v-if="!filteredFAQs.length" class="px-4 py-8 text-center text-[15px]">
+            {{ searchQuery ? "No questions match your search." : "No questions yet." }}
+          </p>
+        </template>
       </div>
 
-      <!-- FAQ List -->
-      <div class="space-y-4">
-        <div v-if="filteredFAQs.length === 0" class="text-center text-anvaya-ink/90 dark:text-anvaya-light py-8">
-          <p v-if="searchQuery">No FAQs found matching your search.</p>
-          <p v-else>Loading FAQs...</p>
-        </div>
-        <div
-          v-for="item in filteredFAQs"
-          :key="item.id"
-          class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm"
-        >
-          <h3 class="font-medium text-anvaya-blue dark:text-anvaya-light mb-2">
-            {{ item.question }}
-          </h3>
-          <p class="text-sm text-anvaya-ink/90 dark:text-gray-400" v-html="linkify(item.answer)"></p>
-          <div class="mt-2 flex items-center gap-2">
-            <span class="text-xs px-2 py-0.5 bg-anvaya-blue/10 dark:bg-anvaya-light/10 text-anvaya-blue dark:text-anvaya-light rounded-full">
-              {{ item.category }}
-            </span>
-          </div>
-        </div>
-      </div>
+      <a
+        href="https://anvayabali.com/hotelinformation/buku_saku.html"
+        target="_blank"
+        rel="noopener"
+        class="mt-3.5 flex min-h-[50px] items-center gap-3 rounded-2xl bg-white px-4 dark:bg-gray-800"
+      >
+        <i class="mdi mdi-open-in-new text-xl"></i>
+        <span class="flex-1 text-base">Safe Travel Guide</span>
+        <i class="mdi mdi-chevron-right text-xl opacity-60"></i>
+      </a>
     </div>
 
     <!-- TV Channel List Tab Content -->
-    <div v-else-if="activeTab === 'tv'" class="space-y-4">
-      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
-        <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-4">TV Channel List</h3>
-        <!-- TV Channel Search Bar -->
-        <div class="mb-4">
-          <div class="relative">
-            <input
-              v-model="tvSearchQuery"
-              type="text"
-              placeholder="Search channel..."
-              class="w-full px-4 py-2.5 pl-10 bg-white dark:bg-gray-800 rounded-2xl border border-anvaya-ink/10 dark:border-gray-700 focus:outline-none focus:border-anvaya-blue/30 dark:focus:border-anvaya-light/30 text-sm dark:text-anvaya-light"
-            />
-            <i class="mdi mdi-magnify absolute left-3.5 top-2.5 text-anvaya-blue/60 dark:text-anvaya-light/60 text-lg"></i>
+    <div v-else-if="activeTab === 'tv'" class="mt-3">
+      <label class="flex h-11 items-center gap-2 rounded-xl bg-white px-3 dark:bg-gray-800">
+        <i class="mdi mdi-magnify text-lg"></i>
+        <span class="sr-only">Search channels</span>
+        <input
+          v-model="tvSearchQuery"
+          type="search"
+          placeholder="Search channel name or number"
+          class="flex-1 bg-transparent text-base outline-none placeholder:text-anvaya-ink/60 dark:text-gray-100"
+        />
+      </label>
+      <div class="mt-3.5 overflow-hidden rounded-2xl bg-white dark:bg-gray-800">
+        <template v-if="tvChannelsStore.loading && !tvChannelsStore.channels.length">
+          <div v-for="n in 8" :key="n" class="flex items-center gap-3 border-b border-anvaya-ink/10 px-4 py-3 last:border-0">
+            <Skeleton class="h-7 w-10 rounded-lg" /><Skeleton class="h-4 w-1/2 rounded" />
           </div>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="min-w-full text-xs text-left text-anvaya-blue dark:text-anvaya-light">
-            <thead>
-              <tr class="border-b border-anvaya-ink/10 dark:border-gray-700">
-                <th class="px-2 py-1 font-semibold">Channel</th>
-                <th class="px-2 py-1 font-semibold">Channel Name</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="channel in filteredTvChannels" :key="channel.number" class="border-b border-anvaya-ink/10 dark:border-gray-700">
-                <td class="px-2 py-1">{{ channel.number }}</td>
-                <td class="px-2 py-1">{{ channel.name }}</td>
-              </tr>
-              <tr v-if="filteredTvChannels.length === 0">
-                <td colspan="2" class="text-center text-anvaya-ink/90 dark:text-anvaya-light py-4">No channels found.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        </template>
+        <template v-else>
+          <div
+            v-for="(channel, i) in filteredTvChannels"
+            :key="channel.number"
+            class="flex min-h-[48px] items-center gap-3 px-4"
+            :class="i < filteredTvChannels.length - 1 ? 'border-b border-anvaya-ink/10' : ''"
+          >
+            <span class="flex h-7 min-w-[40px] items-center justify-center rounded-lg bg-anvaya-ink/[0.08] px-1.5 text-sm font-bold dark:bg-white/10">{{ channel.number }}</span>
+            <span class="text-base">{{ channel.name }}</span>
+          </div>
+          <p v-if="filteredTvChannels.length === 0" class="py-6 text-center text-[15px]">No channels found.</p>
+        </template>
       </div>
     </div>
 
     <!-- Safety and Security Tab Content -->
     <div v-else-if="activeTab === 'safety'" class="space-y-4">
       <!-- Introduction -->
-      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Safety & Precaution</h3>
-        <p class="text-xs text-anvaya-blue dark:text-anvaya-light font-light italic">
+        <p class="text-sm text-anvaya-blue dark:text-anvaya-light font-light italic">
           We advise keeping in mind these recommendations for the safety and convenience of our guests while staying in the resort.
         </p>
       </div>
 
       <!-- Emergency Contacts -->
-      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Emergency Contacts</h3>
-        <div class="space-y-2 text-xs text-anvaya-blue dark:text-anvaya-light">
-          <p class="text-xs">
+        <div class="space-y-2 text-sm text-anvaya-blue dark:text-anvaya-light">
+          <p class="text-sm">
             <i class="mdi mdi-phone mr-2"></i>
             Reception: 0
           </p>
-          <p class="text-xs">
+          <p class="text-sm">
             <i class="mdi mdi-phone mr-2"></i>
             Security: 118
           </p>
-          <p class="text-xs">
+          <p class="text-sm">
             <i class="mdi mdi-phone mr-2"></i>
             Medical Emergency: 115
           </p>
@@ -128,9 +134,9 @@
       </div>
 
       <!-- Emergency Guidelines -->
-      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Your Guide to Safety</h3>
-        <div class="space-y-3 text-xs text-anvaya-blue dark:text-anvaya-light">
+        <div class="space-y-3 text-sm text-anvaya-blue dark:text-anvaya-light">
           <div>
             <h4 class="font-medium mb-1.5">In Case of Emergency</h4>
             <ul class="custom-list font-light">
@@ -153,9 +159,9 @@
       </div>
 
       <!-- Safety Recommendations -->
-      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Safety Recommendations</h3>
-        <ul class="text-xs text-anvaya-blue dark:text-anvaya-light font-light custom-list">
+        <ul class="text-sm text-anvaya-blue dark:text-anvaya-light font-light custom-list">
           <li>Avoid opening your door before confirming the visitor's identity. Call our front desk by dialling '0' from your room phone if you do not recognize the visitors</li>
           <li>Close the door firmly and place all your valuable items inside the hotel safe deposit box</li>
           <li>To prevent insects and humidity in the room, make sure that your room door, any sliding glass door, and any adjoining room doors are shut</li>
@@ -172,9 +178,9 @@
     <!-- Things to Know Tab Content -->
     <div v-else-if="activeTab === 'info'" class="space-y-4">
       <!-- Do's Section -->
-      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Do's</h3>
-        <ul class="text-xs text-anvaya-blue dark:text-anvaya-light font-light custom-list">
+        <ul class="text-sm text-anvaya-blue dark:text-anvaya-light font-light custom-list">
           <li>Keep noise levels to a minimum, especially during late hours</li>
           <li>Respect the privacy and property of other guests</li>
           <li>Follow any designated smoking areas and policies</li>
@@ -189,9 +195,9 @@
       </div>
 
       <!-- Don'ts Section -->
-      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Don'ts</h3>
-        <ul class="text-xs text-anvaya-blue dark:text-anvaya-light font-light custom-list">
+        <ul class="text-sm text-anvaya-blue dark:text-anvaya-light font-light custom-list">
           <li>Smoke in non-designated areas or rooms</li>
           <li>Bring pets into the hotel without prior approval</li>
           <li>Disturb other guests with excessive noise or behavior</li>
@@ -206,11 +212,11 @@
       </div>
 
       <!-- Additional Policies -->
-      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Room & Amenities</h3>
-        <div class="space-y-3 text-xs text-anvaya-blue dark:text-anvaya-light">
+        <div class="space-y-3 text-sm text-anvaya-blue dark:text-anvaya-light">
           <div>
-            <h4 class="font-medium mb-1.5 text-xs">Room Amenities</h4>
+            <h4 class="font-medium mb-1.5 text-sm">Room Amenities</h4>
             <p class="italic font-light">All in-room amenities such as Yukata, Bath towel, hairdryer are provided for your comfort. Please do not remove them from the room. Contact Duty Manager (ext. 0) for purchase inquiries.</p>
           </div>
           <div>
@@ -225,19 +231,19 @@
       </div>
 
       <!-- General Rules -->
-      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">General Rules</h3>
-        <div class="space-y-3 text-xs text-anvaya-blue dark:text-anvaya-light">
+        <div class="space-y-3 text-sm text-anvaya-blue dark:text-anvaya-light">
           <div>
-            <h4 class="font-medium mb-2 text-xs text-anvaya-blue dark:text-anvaya-light">Food and Beverage</h4>
+            <h4 class="font-medium mb-2 text-sm text-anvaya-blue dark:text-anvaya-light">Food and Beverage</h4>
             <p class="italic font-light">Outside food and beverages may not be consumed in public areas (Lobby Lounge, Pool Side, restaurants).</p>
           </div>
           <div>
-            <h4 class="font-medium mb-2 text-xs text-anvaya-blue dark:text-anvaya-light">Property Damage</h4>
+            <h4 class="font-medium mb-2 text-sm text-anvaya-blue dark:text-anvaya-light">Property Damage</h4>
             <p class="italic font-light">Guests are responsible for covering costs of any damage to hotel property or room inventory.</p>
           </div>
           <div>
-            <h4 class="font-medium mb-2 text-xs text-anvaya-blue dark:text-anvaya-light">Prohibited Items</h4>
+            <h4 class="font-medium mb-2 text-sm text-anvaya-blue dark:text-anvaya-light">Prohibited Items</h4>
             <p class="italic font-light">No pungent foods (e.g., durian), hazardous goods, weapons, drugs, or dangerous materials allowed on premises.</p>
           </div>
         </div>
@@ -250,23 +256,27 @@
 import { ref, computed, onMounted, watch } from "vue";
 import { useRoute } from "vue-router";
 import PageHeader from "@/components/PageHeader.vue";
+import Segmented from "@/components/ui/Segmented.vue";
+import Skeleton from "@/components/ui/Skeleton.vue";
 import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import { db } from '@/config/firebase';
 import type { FAQCategory, FAQ } from "@/types/faqs";
 import { useTvChannelsStore } from '@/stores/tvChannels';
 
 const tabs = [
-  { id: 'faq', label: 'FAQ' },
-  { id: 'tv', label: 'TV Channel List' },
-  { id: 'safety', label: 'Safety & Security' },
-  { id: 'info', label: 'Things to Know' },
-  { id: 'guide', label: 'Safe Travel Guide' }
+  { id: 'faq', label: 'FAQ', short: 'FAQ' },
+  { id: 'tv', label: 'TV Channel List', short: 'TV' },
+  { id: 'safety', label: 'Safety & Security', short: 'Safety' },
+  { id: 'info', label: 'Things to Know', short: 'Tips' },
+  { id: 'guide', label: 'Safe Travel Guide', short: 'Guide' }
 ];
 
 const route = useRoute();
 const validTabs = ['faq', 'tv', 'safety', 'info'];
 const activeTab = ref(validTabs.includes(String(route.query.tab)) ? String(route.query.tab) : 'faq');
 const searchQuery = ref("");
+const loadingFaqs = ref(true);
+const openFaq = ref("");
 const faqs = ref<FAQ[]>([]);
 const faqCategories = ref<FAQCategory[]>([]);
 
@@ -292,8 +302,11 @@ async function loadFAQs() {
     faqs.value = faqCategories.value.reduce((allFaqs: FAQ[], category) => {
       return [...allFaqs, ...category.faqs];
     }, []);
+    openFaq.value = faqs.value[0]?.id || "0";
   } catch (error) {
     console.error("Error loading FAQs:", error);
+  } finally {
+    loadingFaqs.value = false;
   }
 }
 
@@ -318,13 +331,9 @@ function linkify(text: string): string {
 }
 
 function handleTabClick(tabId: string) {
-  if (tabId === 'guide') {
-    window.open('https://anvayabali.com/hotelinformation/buku_saku.html', '_blank');
-  } else {
-    activeTab.value = tabId;
-    if (tabId === 'tv' && tvChannelsStore.channels.length === 0) {
-      tvChannelsStore.loadChannels();
-    }
+  activeTab.value = tabId;
+  if (tabId === 'tv' && tvChannelsStore.channels.length === 0) {
+    tvChannelsStore.loadChannels();
   }
 }
 

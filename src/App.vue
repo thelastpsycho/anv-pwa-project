@@ -66,8 +66,12 @@ trackEvent('user_action', 'button_click', 'login_button');
           :class="isBackoffice ? 'bg-white' : 'bg-anvaya-mist pb-[calc(84px+env(safe-area-inset-bottom))] dark:bg-gray-900'"
         >
           <router-view v-slot="{ Component }">
+            <!-- Wrapped in one keyed element: a page with several root nodes can't be
+                 animated, which left the screen blank after navigating until a refresh. -->
             <Transition name="page" mode="out-in">
-              <component :is="Component" />
+              <div :key="route.path">
+                <component :is="Component" />
+              </div>
             </Transition>
           </router-view>
         </main>

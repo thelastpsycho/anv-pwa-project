@@ -8,6 +8,8 @@ import GuestFeedbackModal from "@/components/GuestFeedbackModal.vue";
 import FestiveBackdrop from "@/components/festive/FestiveBackdrop.vue";
 import FestiveAccessory from "@/components/festive/FestiveAccessory.vue";
 import ExploreDecor from "@/components/festive/ExploreDecor.vue";
+import Skeleton from "@/components/ui/Skeleton.vue";
+import SmartImage from "@/components/ui/SmartImage.vue";
 import ServiceIcon, { type ServiceIconName } from "@/components/festive/ServiceIcon.vue";
 import type { TrendingItem } from "@/types/trending";
 import { collection, getDocs, doc, getDoc } from "firebase/firestore";
@@ -20,6 +22,7 @@ const theme = useThemeStore();
 
 const isLoaded = ref(false);
 const trendingItems = ref<TrendingItem[]>([]);
+const loadingTrending = ref(true);
 const showFeedbackModal = ref(false);
 const selectedOffer = ref<TrendingItem | null>(null);
 
@@ -127,6 +130,8 @@ async function loadTrendingItems() {
     trendingItems.value = snap.docs.map((d) => ({ id: d.id, ...d.data() })) as TrendingItem[];
   } catch (error) {
     console.error("Error loading trending items:", error);
+  } finally {
+    loadingTrending.value = false;
   }
 }
 
@@ -160,6 +165,7 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <div>
   <div class="relative min-h-screen overflow-x-hidden bg-anvaya-mist pb-32 dark:bg-gray-900">
     <FestiveBackdrop />
 
@@ -196,14 +202,17 @@ onUnmounted(() => {
             <i :class="['mdi', weatherIcon, 'text-base']"></i>
             {{ Math.round(weather.current_weather.temperature) }}° · {{ weatherDescription }} · Kuta
           </template>
-          <template v-else>Loading weather…</template>
+          <template v-else><Skeleton class="h-3.5 w-44 rounded" /></template>
         </span>
       </div>
 
       <!-- Happening now -->
-      <section v-if="trendingItems.length" class="pt-5">
+      <section v-if="loadingTrending || trendingItems.length" class="pt-5">
         <h2 class="px-5 pb-2 text-xl font-bold" :class="headerInk">Happening now</h2>
         <div class="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1">
+          <template v-if="loadingTrending">
+            <Skeleton v-for="n in 2" :key="n" class="h-44 w-[290px] flex-shrink-0 rounded-[18px]" />
+          </template>
           <button
             v-for="item in trendingItems"
             :key="item.id"
@@ -211,7 +220,7 @@ onUnmounted(() => {
             class="relative h-44 w-[290px] flex-shrink-0 snap-start overflow-hidden rounded-[18px] bg-anvaya-ink/15 text-left text-white shadow-[0_6px_18px_rgba(61,90,100,0.12)]"
             @click="selectedOffer = item"
           >
-            <img :src="item.image" :alt="item.title" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <SmartImage :src="item.image" :alt="item.title" class="!absolute inset-0 h-full w-full" />
             <span class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent"></span>
             <span
               class="absolute left-3 top-3 flex h-6 items-center rounded-full bg-white/95 px-2.5 text-[11px] font-bold uppercase !text-[#3d5a64]"
@@ -272,7 +281,7 @@ onUnmounted(() => {
         @click.stop
       >
         <div class="relative h-60">
-          <img :src="selectedOffer.image" :alt="selectedOffer.title" class="h-full w-full object-cover" />
+          <SmartImage :src="selectedOffer.image" :alt="selectedOffer.title" class="h-full w-full" eager />
           <button
             type="button"
             aria-label="Close"
@@ -304,6 +313,7 @@ onUnmounted(() => {
   </div>
 
   <GuestFeedbackModal :show="showFeedbackModal" @close="showFeedbackModal = false" @submit="handleFeedbackSubmit" />
+  </div>
 </template>
 
 <style>

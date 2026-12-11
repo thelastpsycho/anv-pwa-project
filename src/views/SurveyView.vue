@@ -53,6 +53,7 @@ const goBack = () => {
 </script>
 
 <template>
+  <div>
   <PageHeader title="Feedback" />
   <div class="px-4 pb-8 pt-4">
     <div class="max-w-2xl mx-auto">
@@ -171,5 +172,6 @@ const goBack = () => {
         </div>
       </div>
     </div>
+  </div>
   </div>
 </template>

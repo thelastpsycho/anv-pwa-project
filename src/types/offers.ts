@@ -6,6 +6,6 @@ export interface Offer {
   price?: string;
   image: string;
   date: string;
-  details?: string;
+  details?: string | string[];
   sortOrder?: number;
 }
