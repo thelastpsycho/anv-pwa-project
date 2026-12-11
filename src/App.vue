@@ -8,6 +8,7 @@ import SearchOverlay from "@/components/SearchOverlay.vue";
 import { useAppStore } from "@/stores/app";
 import { useSearchStore } from "@/stores/search";
 import { useAuthStore } from "@/stores/auth";
+import { useThemeStore } from "@/stores/theme";
 import { searchIndexService } from "@/services/searchIndex";
 import CookieConsent from "@/components/CookieConsent.vue";
 import { trackEvent } from '@/utils/analytics';
@@ -21,6 +22,7 @@ const isBackoffice = computed(() => route.path.startsWith("/backoffice"));
 
 onMounted(async () => {
   appStore.initTheme();
+  useThemeStore().init();
 
   // Initialize auth store
   const authStore = useAuthStore();

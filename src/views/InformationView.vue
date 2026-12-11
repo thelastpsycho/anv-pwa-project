@@ -248,6 +248,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from "vue";
+import { useRoute } from "vue-router";
 import PageHeader from "@/components/PageHeader.vue";
 import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import { db } from '@/config/firebase';
@@ -262,7 +263,9 @@ const tabs = [
   { id: 'guide', label: 'Safe Travel Guide' }
 ];
 
-const activeTab = ref('faq');
+const route = useRoute();
+const validTabs = ['faq', 'tv', 'safety', 'info'];
+const activeTab = ref(validTabs.includes(String(route.query.tab)) ? String(route.query.tab) : 'faq');
 const searchQuery = ref("");
 const faqs = ref<FAQ[]>([]);
 const faqCategories = ref<FAQCategory[]>([]);

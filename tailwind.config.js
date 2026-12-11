@@ -14,6 +14,8 @@ export default {
           gray: "#e5e1da",
           cream: "#f1f0e8",
           dark: "#1f2937",
+          ink: "#3d5a64",
+          mist: "#f3f5f6",
         },
       },
       keyframes: {

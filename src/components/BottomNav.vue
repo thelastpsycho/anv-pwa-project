@@ -1,100 +1,79 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import { useRoute } from "vue-router";
-import SearchBar from "@/components/SearchBar.vue";
+import { useSearchStore } from "@/stores/search";
+import FestiveAccessory from "@/components/festive/FestiveAccessory.vue";
 
 const route = useRoute();
+const searchStore = useSearchStore();
+
+type Tab = { id: string; label: string; to?: string; icon: string; filledIcon?: string };
+
+const tabs: Tab[] = [
+  {
+    id: "home",
+    label: "Today",
+    to: "/",
+    icon: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    filledIcon: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>',
+  },
+  { id: "search", label: "Search", icon: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>' },
+  { id: "chat", label: "Chat", to: "/chat", icon: '<path d="M4 5h16v11H8l-4 4z"/>' },
+  { id: "map", label: "Map", to: "/map", icon: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>' },
+  {
+    id: "profile",
+    label: "Profile",
+    to: "/profile",
+    icon: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  },
+];
+
+const activeId = computed(() => {
+  if (searchStore.showSearchOverlay) return "search";
+  return tabs.find((t) => t.to && (t.to === "/" ? route.path === "/" : route.path.startsWith(t.to)))?.id;
+});
+
+const openSearch = () => searchStore.setSearchOverlay(true);
 </script>
 
 <template>
   <nav
-    class="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-900 border-t border-anvaya-gray/10 dark:border-gray-800 px-2 py-1"
+    aria-label="Main"
+    class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-anvaya-ink/10 bg-white/90 pt-1.5 backdrop-blur-xl dark:border-gray-800 dark:bg-gray-900/90"
+    style="padding-bottom: max(10px, env(safe-area-inset-bottom))"
   >
-    <div class="flex items-center">
-      <div class="w-[30%] pl-4">
-        <img
-          src="https://www.theanvayabali.com/wp-content/themes/wcl/images/logo-theanvaya.svg"
-          alt="Anvaya Logo"
-          class="h-6"
-        />
-      </div>
-      <div class="w-[70%] flex justify-around">
-        <router-link
-          to="/"
-          class="relative flex flex-col items-center py-2 text-anvaya-blue/60 dark:text-anvaya-light/60 hover:text-anvaya-blue dark:hover:text-anvaya-light transition-colors"
-          :class="{
-            '!text-anvaya-blue dark:!text-anvaya-light': route.path === '/',
-          }"
-        >
-          <div
-            class="absolute top-0 left-0 right-0 h-0.5 bg-anvaya-blue transition-all duration-300"
-            :class="[route.path === '/' ? 'opacity-100' : 'opacity-0']"
-          ></div>
-          <i class="mdi mdi-home-outline text-2xl"></i>
-          <span class="text-xs">Home</span>
-        </router-link>
-
-        <SearchBar />
-
-        <router-link
-          to="/chat"
-          class="relative flex flex-col items-center py-2 text-anvaya-blue/60 dark:text-anvaya-light/60 hover:text-anvaya-blue dark:hover:text-anvaya-light transition-colors"
-          :class="{
-            '!text-anvaya-blue dark:!text-anvaya-light': route.path === '/chat',
-          }"
-        >
-          <div
-            class="absolute top-0 left-0 right-0 h-0.5 bg-anvaya-blue transition-all duration-300"
-            :class="[route.path === '/chat' ? 'opacity-100' : 'opacity-0']"
-          ></div>
-          <i class="mdi mdi-chat-outline text-2xl"></i>
-          <span class="text-xs">Chat</span>
-        </router-link>
-
-        <router-link
-          to="/map"
-          class="relative flex flex-col items-center py-2 text-anvaya-blue/60 dark:text-anvaya-light/60 hover:text-anvaya-blue dark:hover:text-anvaya-light transition-colors"
-          :class="{
-            '!text-anvaya-blue dark:!text-anvaya-light': route.path === '/map',
-          }"
-        >
-          <div
-            class="absolute top-0 left-0 right-0 h-0.5 bg-anvaya-blue transition-all duration-300"
-            :class="[route.path === '/map' ? 'opacity-100' : 'opacity-0']"
-          ></div>
-          <i class="mdi mdi-map text-2xl"></i>
-          <span class="text-xs">Map</span>
-        </router-link>
-
-        <router-link
-          to="/profile"
-          class="relative flex flex-col items-center py-2 text-anvaya-blue/60 dark:text-anvaya-light/60 hover:text-anvaya-blue dark:hover:text-anvaya-light transition-colors"
-          :class="{
-            '!text-anvaya-blue dark:!text-anvaya-light':
-              route.path === '/profile',
-          }"
-        >
-          <div
-            class="absolute top-0 left-0 right-0 h-0.5 bg-anvaya-blue transition-all duration-300"
-            :class="[route.path === '/profile' ? 'opacity-100' : 'opacity-0']"
-          ></div>
-          <i class="mdi mdi-account-outline text-2xl"></i>
-          <span class="text-xs">Profile</span>
-        </router-link>
-      </div>
-    </div>
+    <template v-for="tab in tabs" :key="tab.id">
+      <component
+        :is="tab.to ? 'router-link' : 'button'"
+        v-bind="tab.to ? { to: tab.to } : { type: 'button' }"
+        :aria-current="activeId === tab.id ? 'page' : undefined"
+        class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 text-[10px] text-anvaya-ink dark:text-anvaya-light"
+        :class="activeId === tab.id ? 'font-bold' : 'font-medium'"
+        @click="tab.to ? undefined : openSearch()"
+      >
+        <span class="relative flex">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            v-html="activeId === tab.id && tab.filledIcon ? tab.filledIcon : tab.icon"
+          />
+          <FestiveAccessory
+            v-if="tab.id === 'home'"
+            :hat-size="18"
+            :hat-offset="[-8, -9]"
+            :antler-size="34"
+            :antler-top="-10"
+          />
+        </span>
+        {{ tab.label }}
+      </component>
+    </template>
   </nav>
 </template>
-
-<style>
-@media (max-width: 360px) {
-  .text-xs {
-    font-size: 0.625rem;
-  }
-  .text-2xl {
-    font-size: 1.25rem;
-  }
-  .min-w-\[64px\] {
-    min-width: 56px;
-  }
-}
-</style>

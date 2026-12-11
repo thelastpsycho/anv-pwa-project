@@ -83,6 +83,27 @@
             ></span>
           </button>
         </div>
+        <div class="mt-6 flex items-center justify-between border-t border-gray-100 pt-6">
+          <div>
+            <h3 class="text-sm font-medium text-gray-900">Christmas Theme</h3>
+            <p class="text-sm text-gray-500">Show the festive Christmas look on the guest app (snow by day, night sky after 6pm). Guests can still switch back to the main theme.</p>
+          </div>
+          <button
+            @click="() => { isFestiveThemeAvailable = !isFestiveThemeAvailable; toggleFestiveTheme(); }"
+            :disabled="isSavingSettings"
+            class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-anvaya-blue focus:ring-offset-2 disabled:opacity-50"
+            :class="[isFestiveThemeAvailable ? 'bg-anvaya-blue' : 'bg-gray-200']"
+            role="switch"
+            aria-label="Christmas theme"
+            :aria-checked="isFestiveThemeAvailable"
+          >
+            <span
+              aria-hidden="true"
+              class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
+              :class="[isFestiveThemeAvailable ? 'translate-x-5' : 'translate-x-0']"
+            ></span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -94,6 +115,7 @@ import { collection, getCountFromServer, doc, getDoc, setDoc } from "firebase/fi
 import { db } from "@/config/firebase";
 
 const isFeedbackModalEnabled = ref(true);
+const isFestiveThemeAvailable = ref(false);
 const isSavingSettings = ref(false);
 
 async function loadSettings() {
@@ -104,6 +126,7 @@ async function loadSettings() {
       if (typeof data.enableFeedbackModal !== "undefined") {
         isFeedbackModalEnabled.value = data.enableFeedbackModal;
       }
+      isFestiveThemeAvailable.value = data.festiveThemeAvailable === true;
     }
   } catch (error) {
     console.error("Error loading settings:", error);
@@ -120,6 +143,20 @@ async function toggleFeedbackModal() {
     console.error("Error saving settings:", error);
     // Revert on error
     isFeedbackModalEnabled.value = !isFeedbackModalEnabled.value;
+  } finally {
+    isSavingSettings.value = false;
+  }
+}
+
+async function toggleFestiveTheme() {
+  isSavingSettings.value = true;
+  try {
+    await setDoc(doc(db, "settings", "general"), {
+      festiveThemeAvailable: isFestiveThemeAvailable.value
+    }, { merge: true });
+  } catch (error) {
+    console.error("Error saving settings:", error);
+    isFestiveThemeAvailable.value = !isFestiveThemeAvailable.value;
   } finally {
     isSavingSettings.value = false;
   }
