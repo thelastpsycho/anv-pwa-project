@@ -23,7 +23,7 @@
               inputmode="numeric"
               autocomplete="username"
               placeholder="Room number"
-              class="flex-1 bg-transparent text-base outline-none placeholder:text-anvaya-ink/60 dark:text-gray-100"
+              class="flex-1 bg-transparent text-base outline-none placeholder:text-anvaya-ink/60 dark:placeholder:text-gray-400 dark:text-gray-100"
             />
           </label>
           <label class="flex min-h-[52px] items-center gap-3 pl-4 pr-1">
@@ -34,7 +34,7 @@
               :type="showPassword ? 'text' : 'password'"
               autocomplete="current-password"
               placeholder="Password"
-              class="flex-1 bg-transparent text-base outline-none placeholder:text-anvaya-ink/60 dark:text-gray-100"
+              class="flex-1 bg-transparent text-base outline-none placeholder:text-anvaya-ink/60 dark:placeholder:text-gray-400 dark:text-gray-100"
             />
             <button
               type="button"

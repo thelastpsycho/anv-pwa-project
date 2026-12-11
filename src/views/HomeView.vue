@@ -263,7 +263,7 @@ onUnmounted(() => {
         </div>
       </section>
 
-      <div class="mx-4 mt-8">
+      <div class="mx-4 mt-6">
         <SubscriptionForm />
       </div>
     </div>

@@ -17,7 +17,7 @@
           v-model="searchQuery"
           type="search"
           placeholder="Search questions"
-          class="flex-1 bg-transparent text-base outline-none placeholder:text-anvaya-ink/60 dark:text-gray-100"
+          class="flex-1 bg-transparent text-base outline-none placeholder:text-anvaya-ink/60 dark:placeholder:text-gray-400 dark:text-gray-100"
         />
       </label>
 
@@ -80,7 +80,7 @@
           v-model="tvSearchQuery"
           type="search"
           placeholder="Search channel name or number"
-          class="flex-1 bg-transparent text-base outline-none placeholder:text-anvaya-ink/60 dark:text-gray-100"
+          class="flex-1 bg-transparent text-base outline-none placeholder:text-anvaya-ink/60 dark:placeholder:text-gray-400 dark:text-gray-100"
         />
       </label>
       <div class="mt-3.5 overflow-hidden rounded-2xl bg-white dark:bg-gray-800">
