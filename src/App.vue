@@ -3,7 +3,6 @@ import { ref, onMounted, computed, watch } from "vue";
 import { useRoute } from "vue-router";
 import BottomNav from "@/components/BottomNav.vue";
 import SplashScreen from "@/components/SplashScreen.vue";
-import PWAUpdateNotification from "@/components/PWAUpdateNotification.vue";
 import SearchOverlay from "@/components/SearchOverlay.vue";
 import { useAppStore } from "@/stores/app";
 import { useSearchStore } from "@/stores/search";
@@ -67,7 +66,6 @@ trackEvent('user_action', 'button_click', 'login_button');
       </main>
       <BottomNav v-if="!isBackoffice" />
       <SearchOverlay />
-      <PWAUpdateNotification />
       <CookieConsent />
     </div>
   </Transition>

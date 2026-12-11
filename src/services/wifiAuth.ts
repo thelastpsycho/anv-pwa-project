@@ -55,6 +55,13 @@ const saveAuthState = (roomNumber: string) => {
   cachedAuthData = { roomNumber };
 };
 
+// Clear auth state (e.g. on logout) so the next login always re-verifies credentials
+export const clearWifiAuth = () => {
+  localStorage.removeItem(AUTH_STORAGE_KEY);
+  cachedAuthData = null;
+  isAuthenticated.value = false;
+};
+
 interface WifiCredential {
   id: string;
   username: string;
@@ -70,33 +77,16 @@ interface WifiResponse {
   description: string;
 }
 
-// Admin credentials list
-const ADMIN_CREDENTIALS = {
-  'oka': 'oka11',
-  'suwantra': 'ketut11',
-  'antara': 'antara11',
-  'ayin': 'kiano24',
-  'gede':'gede13',
-  'ak': 'ak13',
-} as const;
-
 export async function authenticateWithWifi(
   username: string,
   password: string
 ): Promise<boolean> {
   try {
-    // Check stored auth first
-    if (loadStoredAuth()) {
+    // Only trust a stored session if it was issued for this same room number.
+    // A stored session for a different room must not authenticate this login.
+    const stored = loadStoredAuth();
+    if (stored && stored.roomNumber.trim().toLowerCase() === username.trim().toLowerCase()) {
       console.log('[WifiAuth] Using stored authentication');
-      return true;
-    }
-
-    // Check admin credentials
-    const normalizedUsername = username.toLowerCase();
-    if (normalizedUsername in ADMIN_CREDENTIALS && 
-        ADMIN_CREDENTIALS[normalizedUsername as keyof typeof ADMIN_CREDENTIALS] === password) {
-      console.log('[WifiAuth] Authenticated as admin:', normalizedUsername);
-      saveAuthState(username);
       return true;
     }
 

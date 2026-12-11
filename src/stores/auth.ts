@@ -9,7 +9,7 @@ import {
   browserLocalPersistence,
   type User,
 } from "firebase/auth";
-import { authenticateWithWifi, useWifiAuth } from "@/services/wifiAuth";
+import { authenticateWithWifi, clearWifiAuth, useWifiAuth } from "@/services/wifiAuth";
 
 interface ProfileUser {
   roomNumber: string;
@@ -103,6 +103,7 @@ export const useAuthStore = defineStore("auth", {
         this.backofficeUser = null;
       } else {
         this.profileUser = null;
+        clearWifiAuth();
       }
       this.isBackoffice = false;
     },
