@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="show"
-    class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center transition-opacity duration-500"
+    class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center transition-opacity duration-500 sm:inset-x-auto sm:left-1/2 sm:w-full sm:max-w-[430px] sm:-translate-x-1/2"
     :class="{ 'opacity-0': isClosing }"
   >
     <img

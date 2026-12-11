@@ -39,7 +39,7 @@ const openSearch = () => searchStore.setSearchOverlay(true);
 <template>
   <nav
     aria-label="Main"
-    class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-anvaya-ink/10 bg-white/90 pt-1.5 backdrop-blur-xl dark:border-gray-800 dark:bg-gray-900/90"
+    class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-anvaya-ink/10 bg-white/90 pt-1.5 backdrop-blur-xl dark:border-gray-800 dark:bg-gray-900/90 sm:inset-x-auto sm:left-1/2 sm:w-full sm:max-w-[430px] sm:-translate-x-1/2"
     style="padding-bottom: max(10px, env(safe-area-inset-bottom))"
   >
     <template v-for="tab in tabs" :key="tab.id">

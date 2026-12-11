@@ -362,6 +362,17 @@ onUnmounted(() => {
   flex-direction: column;
 }
 
+/* Match the phone-width guest frame on larger screens instead of stretching full width. */
+@media (min-width: 640px) {
+  .search-overlay__content {
+    left: 50%;
+    right: auto;
+    width: 100%;
+    max-width: 430px;
+    transform: translateX(-50%);
+  }
+}
+
 .search-overlay__header {
   display: flex;
   align-items: center;

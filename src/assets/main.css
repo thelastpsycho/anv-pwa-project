@@ -3,7 +3,9 @@
 @tailwind utilities;
 
 #app {
-  @apply min-h-screen bg-anvaya-mist text-anvaya-ink dark:bg-gray-900 dark:text-gray-100;
+  /* Desk backdrop behind the phone-width guest frame on larger screens; invisible on
+     real phones since the frame is full-width there. Backoffice covers it edge to edge. */
+  @apply min-h-screen bg-gray-200 text-anvaya-ink dark:bg-[#05070d] dark:text-gray-100;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, Inter, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }

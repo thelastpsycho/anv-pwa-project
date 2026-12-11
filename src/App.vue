@@ -50,25 +50,33 @@ trackEvent('user_action', 'button_click', 'login_button');
 </script>
 
 <template>
-  <SplashScreen v-if="!isBackoffice" @finished="handleSplashFinished" />
+  <!-- Guests only ever use this on a phone, so above phone width we show it as a
+       centred, phone-sized frame instead of stretching the layout full-width.
+       Backoffice stays plain and full-width since staff use it on desktops. -->
+  <div
+    class="w-full"
+    :class="isBackoffice ? '' : 'relative mx-auto min-h-screen bg-anvaya-mist dark:bg-gray-900 sm:max-w-[430px] sm:shadow-2xl'"
+  >
+    <SplashScreen v-if="!isBackoffice" @finished="handleSplashFinished" />
 
-  <Transition name="fade">
-    <div v-if="showContent || isBackoffice">
-      <main
-        class="min-h-screen"
-        :class="isBackoffice ? 'bg-white' : 'bg-anvaya-mist pb-[calc(84px+env(safe-area-inset-bottom))] dark:bg-gray-900'"
-      >
-        <router-view v-slot="{ Component }">
-          <Transition name="page" mode="out-in">
-            <component :is="Component" />
-          </Transition>
-        </router-view>
-      </main>
-      <BottomNav v-if="!isBackoffice" />
-      <SearchOverlay />
-      <CookieConsent />
-    </div>
-  </Transition>
+    <Transition name="fade">
+      <div v-if="showContent || isBackoffice">
+        <main
+          class="min-h-screen"
+          :class="isBackoffice ? 'bg-white' : 'bg-anvaya-mist pb-[calc(84px+env(safe-area-inset-bottom))] dark:bg-gray-900'"
+        >
+          <router-view v-slot="{ Component }">
+            <Transition name="page" mode="out-in">
+              <component :is="Component" />
+            </Transition>
+          </router-view>
+        </main>
+        <BottomNav v-if="!isBackoffice" />
+        <SearchOverlay />
+        <CookieConsent />
+      </div>
+    </Transition>
+  </div>
 </template>
 
 <style>

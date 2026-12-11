@@ -9,7 +9,7 @@
   >
     <div
       v-if="showConsent"
-      class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-2xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-lg rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 z-50"
+      class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-2xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-lg rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 z-50 sm:w-[380px] sm:max-w-none"
     >
       <div class="flex flex-col gap-4">
         <div class="flex items-start gap-4">

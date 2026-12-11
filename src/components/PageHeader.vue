@@ -25,7 +25,7 @@ const flakes = [6, 18, 31, 44, 57, 70, 83, 94].map((x, i) => ({
 
 <template>
   <div
-    class="fixed inset-x-0 top-0 z-40 overflow-hidden border-b backdrop-blur-xl"
+    class="fixed inset-x-0 top-0 z-40 overflow-hidden border-b backdrop-blur-xl sm:inset-x-auto sm:left-1/2 sm:w-full sm:max-w-[430px] sm:-translate-x-1/2"
     :class="
       theme.isFestiveNight
         ? 'border-white/10 bg-[#1b2c4f]/95 text-white'
