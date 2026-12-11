@@ -86,7 +86,7 @@
         <div class="mt-6 flex items-center justify-between border-t border-gray-100 pt-6">
           <div>
             <h3 class="text-sm font-medium text-gray-900">Christmas Theme</h3>
-            <p class="text-sm text-gray-500">Show the festive Christmas look on the guest app (snow by day, night sky after 6pm). Guests can still switch back to the main theme.</p>
+            <p class="text-sm text-gray-500">Show the festive Christmas look on the guest app (snow by day, night sky from 6pm). Turn off to return everyone to the main theme.</p>
           </div>
           <button
             @click="() => { isFestiveThemeAvailable = !isFestiveThemeAvailable; toggleFestiveTheme(); }"

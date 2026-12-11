@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, computed } from "vue";
+import { ref, onMounted, computed, watch } from "vue";
 import { useRoute } from "vue-router";
 import BottomNav from "@/components/BottomNav.vue";
 import SplashScreen from "@/components/SplashScreen.vue";
@@ -19,9 +19,10 @@ const searchStore = useSearchStore();
 const route = useRoute();
 
 const isBackoffice = computed(() => route.path.startsWith("/backoffice"));
+// Re-apply light/dark when moving between guest pages and backoffice.
+watch(isBackoffice, () => useThemeStore().applyRootClass());
 
 onMounted(async () => {
-  appStore.initTheme();
   useThemeStore().init();
 
   // Initialize auth store

@@ -1,13 +1,19 @@
 import { defineStore } from "pinia";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "@/config/firebase";
+import { useAppStore } from "@/stores/app";
 
-export type FestiveVariant = "day" | "night";
+/**
+ * One clock drives the whole look of the guest app (Bali time, Asia/Makassar):
+ *   06:00–17:59  day   → light mode   (+ Christmas Day look when the festive theme is on)
+ *   18:00–05:59  night → dark mode    (+ Christmas Night look when the festive theme is on)
+ * The Christmas theme itself is switched on/off in Backoffice → Dashboard → App Settings.
+ */
+export type DayPart = "day" | "night";
 
-const PREF_KEY = "festiveTheme";
-// Christmas Day look (A) from 06:00 to 17:59 Bali time, Night look (D) otherwise.
 const DAY_START_HOUR = 6;
 const NIGHT_START_HOUR = 18;
+const LEGACY_KEYS = ["darkMode", "festiveTheme"]; // old manual toggles, no longer used
 
 function baliHour(date = new Date()): number {
   const h = new Intl.DateTimeFormat("en-GB", {
@@ -18,41 +24,42 @@ function baliHour(date = new Date()): number {
   return Number(h) % 24;
 }
 
-function variantFor(date = new Date()): FestiveVariant {
+function dayPartFor(date = new Date()): DayPart {
   const h = baliHour(date);
   return h >= DAY_START_HOUR && h < NIGHT_START_HOUR ? "day" : "night";
 }
 
+type Preview = "christmas-day" | "christmas-night" | "day" | "night" | "main";
+
 /**
  * Preview any look without waiting for the clock or the backoffice switch:
- *   /?theme=christmas-day   /?theme=christmas-night   /?theme=main
+ *   ?theme=christmas-day  ?theme=christmas-night  ?theme=day  ?theme=night  ?theme=main
  */
-function previewFromUrl(): "christmas-day" | "christmas-night" | "main" | null {
+function previewFromUrl(): Preview | null {
   const v = new URLSearchParams(window.location.search).get("theme");
-  return v === "christmas-day" || v === "christmas-night" || v === "main" ? v : null;
+  return v === "christmas-day" || v === "christmas-night" || v === "day" || v === "night" || v === "main"
+    ? v
+    : null;
 }
 
 interface ThemeState {
-  /** Set in Backoffice → Dashboard → App Settings. When false, guests never see the Christmas theme. */
   festiveAvailable: boolean;
-  /** Guest's own choice from the switch on Home. */
-  festivePreferred: boolean;
-  variant: FestiveVariant;
+  variant: DayPart;
   timer: number | null;
-  preview: ReturnType<typeof previewFromUrl>;
+  preview: Preview | null;
 }
 
 export const useThemeStore = defineStore("theme", {
   state: (): ThemeState => ({
     festiveAvailable: false,
-    festivePreferred: true,
-    variant: variantFor(),
+    variant: dayPartFor(),
     timer: null,
     preview: previewFromUrl(),
   }),
 
   getters: {
-    isFestive: (s) => s.festiveAvailable && s.festivePreferred,
+    isNight: (s) => s.variant === "night",
+    isFestive: (s) => s.festiveAvailable,
     isFestiveNight(): boolean {
       return this.isFestive && this.variant === "night";
     },
@@ -63,8 +70,8 @@ export const useThemeStore = defineStore("theme", {
 
   actions: {
     async init() {
-      const saved = localStorage.getItem(PREF_KEY);
-      if (saved !== null) this.festivePreferred = saved === "true";
+      LEGACY_KEYS.forEach((k) => localStorage.removeItem(k));
+      this.refreshVariant();
 
       try {
         const snap = await getDoc(doc(db, "settings", "general"));
@@ -74,38 +81,34 @@ export const useThemeStore = defineStore("theme", {
         console.error("[ThemeStore] Could not load festive setting:", error);
       }
 
-      if (this.preview) {
-        this.festiveAvailable = true;
-        this.festivePreferred = this.preview !== "main";
-      }
+      if (this.preview === "christmas-day" || this.preview === "christmas-night") this.festiveAvailable = true;
+      if (this.preview === "main") this.festiveAvailable = false;
 
-      this.refreshVariant();
+      this.applyRootClass();
       if (this.timer === null) {
         this.timer = window.setInterval(() => this.refreshVariant(), 60_000);
       }
-      this.applyRootClass();
     },
 
     refreshVariant() {
+      const p = this.preview;
       this.variant =
-        this.preview === "christmas-day" ? "day" : this.preview === "christmas-night" ? "night" : variantFor();
+        p === "christmas-day" || p === "day" ? "day" : p === "christmas-night" || p === "night" ? "night" : dayPartFor();
       this.applyRootClass();
-    },
-
-    setFestive(value: boolean) {
-      this.festivePreferred = value;
-      if (!this.preview) localStorage.setItem(PREF_KEY, String(value));
-      this.applyRootClass();
-    },
-
-    toggleFestive() {
-      this.setFestive(!this.festivePreferred);
     },
 
     applyRootClass() {
       const root = document.documentElement;
+      const night = this.variant === "night";
+      // Backoffice stays in light mode; the automatic day/night look is for guests.
+      const isBackoffice = window.location.pathname.startsWith("/backoffice");
+      root.classList.toggle("dark", night && !isBackoffice);
       root.classList.toggle("theme-festive", this.isFestive);
-      root.classList.toggle("theme-festive-night", this.isFestive && this.variant === "night");
+      root.classList.toggle("theme-festive-night", this.isFestive && night);
+      useAppStore().isDarkMode = night;
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", night ? (this.isFestive ? "#1b2c4f" : "#111827") : "#f3f5f6");
     },
   },
 });

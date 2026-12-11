@@ -26,11 +26,11 @@
 
     <template v-else>
       <svg class="absolute bottom-0 left-0" width="100%" height="50" viewBox="0 0 358 50" preserveAspectRatio="xMinYMax meet">
-        <path d="M0 50 Q 90 34 179 42 T 358 38 V50z" fill="#eef2f7" />
+        <path d="M0 50 Q 90 34 179 42 T 358 38 V50z" fill="currentColor" class="text-[#eef2f7] dark:text-gray-700" />
         <g v-for="l in lanterns" :key="l[0]" :transform="`translate(${l[0]} ${l[1]})`">
-          <rect x="0" y="6" width="16" height="22" rx="3" fill="#1b2c4f" />
+          <rect x="0" y="6" width="16" height="22" rx="3" fill="#b07d2b" />
           <rect x="3" y="10" width="10" height="14" rx="2" fill="#ffd36b" />
-          <path d="M8 0v6M3 6h10" stroke="#1b2c4f" stroke-width="2" />
+          <path d="M8 0v6M3 6h10" stroke="#b07d2b" stroke-width="2" />
           <circle cx="8" cy="17" r="5" fill="#fff3c4" opacity="0.8" />
         </g>
         <g v-for="g in gifts" :key="g.x" :transform="`translate(${g.x} 10)`">
@@ -54,7 +54,7 @@ const lanterns: [number, number][] = [
 ];
 const gifts = [
   { x: 258, w: 26, c: "#d62839", r: "#f2b632" },
-  { x: 288, w: 20, c: "#1b2c4f", r: "#f2b632" },
+  { x: 288, w: 20, c: "#2b8fd6", r: "#f2b632" },
   { x: 312, w: 24, c: "#1f7a4d", r: "#d62839" },
 ];
 </script>

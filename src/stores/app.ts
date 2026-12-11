@@ -11,28 +11,8 @@ export const useAppStore = defineStore("app", {
     serviceWorkerUpdated: false,
   }),
   actions: {
-    toggleDarkMode() {
-      this.isDarkMode = !this.isDarkMode;
-      if (this.isDarkMode) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-      localStorage.setItem("darkMode", this.isDarkMode.toString());
-    },
-    initTheme() {
-      const savedTheme = localStorage.getItem("darkMode");
-      if (savedTheme !== null) {
-        this.isDarkMode = savedTheme === "true";
-      } else {
-        this.isDarkMode = window.matchMedia(
-          "(prefers-color-scheme: dark)"
-        ).matches;
-      }
-      if (this.isDarkMode) {
-        document.documentElement.classList.add("dark");
-      }
-    },
+    // Dark mode is automatic (Bali time) — see stores/theme.ts. Kept as a no-op for old callers.
+    initTheme() {},
     updateOnlineStatus(status: boolean) {
       this.isOnline = status;
     },

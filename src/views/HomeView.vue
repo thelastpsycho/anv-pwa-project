@@ -5,7 +5,6 @@ import { useAuthStore } from "@/stores/auth";
 import { useThemeStore } from "@/stores/theme";
 import SubscriptionForm from "@/components/SubscriptionForm.vue";
 import GuestFeedbackModal from "@/components/GuestFeedbackModal.vue";
-import ThemeSwitch from "@/components/festive/ThemeSwitch.vue";
 import FestiveBackdrop from "@/components/festive/FestiveBackdrop.vue";
 import FestiveAccessory from "@/components/festive/FestiveAccessory.vue";
 import ExploreDecor from "@/components/festive/ExploreDecor.vue";
@@ -175,8 +174,7 @@ onUnmounted(() => {
           <p class="text-[13px] font-semibold tracking-wide">{{ todayLabel }}</p>
           <h1 class="mt-0.5 text-[34px] font-bold leading-tight tracking-tight">Today</h1>
         </div>
-        <div class="mb-0.5 flex items-center gap-2.5">
-          <ThemeSwitch v-if="theme.festiveAvailable" />
+        <div class="mb-0.5 flex items-center">
           <router-link
             to="/profile"
             :aria-label="authStore.roomNumber ? `Profile, room ${authStore.roomNumber}` : 'Profile'"
@@ -244,7 +242,7 @@ onUnmounted(() => {
             >
               <span
                 class="relative flex h-14 w-14 items-center justify-center rounded-2xl"
-                :class="theme.isFestive ? 'bg-anvaya-mist' : 'bg-anvaya-ink/[0.08]'"
+                :class="theme.isFestive ? 'bg-anvaya-mist dark:bg-gray-700' : 'bg-anvaya-ink/[0.08] dark:bg-white/10'"
               >
                 <ServiceIcon :name="s.id" :colourful="theme.isFestive" />
                 <FestiveAccessory />
