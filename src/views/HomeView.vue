@@ -214,7 +214,7 @@ onUnmounted(() => {
             <img :src="item.image" :alt="item.title" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
             <span class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent"></span>
             <span
-              class="absolute left-3 top-3 flex h-6 items-center rounded-full bg-white/95 px-2.5 text-[11px] font-bold uppercase text-anvaya-ink"
+              class="absolute left-3 top-3 flex h-6 items-center rounded-full bg-white/95 px-2.5 text-[11px] font-bold uppercase !text-[#3d5a64]"
             >
               {{ item.type }}
             </span>
@@ -283,7 +283,7 @@ onUnmounted(() => {
           </button>
           <span
             v-if="selectedOffer.validUntil"
-            class="absolute bottom-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-anvaya-ink"
+            class="absolute bottom-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold !text-[#3d5a64]"
           >
             Until {{ selectedOffer.validUntil }}
           </span>

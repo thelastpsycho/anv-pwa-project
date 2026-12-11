@@ -30,7 +30,7 @@
             v-model="searchQuery"
             type="text"
             placeholder="Search information..."
-            class="w-full px-4 py-2.5 pl-10 bg-white dark:bg-gray-800 rounded-xl border border-anvaya-gray/10 dark:border-gray-700 focus:outline-none focus:border-anvaya-blue/30 dark:focus:border-anvaya-light/30 text-sm dark:text-anvaya-light"
+            class="w-full px-4 py-2.5 pl-10 bg-white dark:bg-gray-800 rounded-2xl border border-anvaya-ink/10 dark:border-gray-700 focus:outline-none focus:border-anvaya-blue/30 dark:focus:border-anvaya-light/30 text-sm dark:text-anvaya-light"
           />
           <i class="mdi mdi-magnify absolute left-3.5 top-2.5 text-anvaya-blue/60 dark:text-anvaya-light/60 text-lg"></i>
         </div>
@@ -38,19 +38,19 @@
 
       <!-- FAQ List -->
       <div class="space-y-4">
-        <div v-if="filteredFAQs.length === 0" class="text-center text-gray-500 dark:text-anvaya-light py-8">
+        <div v-if="filteredFAQs.length === 0" class="text-center text-anvaya-ink/90 dark:text-anvaya-light py-8">
           <p v-if="searchQuery">No FAQs found matching your search.</p>
           <p v-else>Loading FAQs...</p>
         </div>
         <div
           v-for="item in filteredFAQs"
           :key="item.id"
-          class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm"
+          class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm"
         >
           <h3 class="font-medium text-anvaya-blue dark:text-anvaya-light mb-2">
             {{ item.question }}
           </h3>
-          <p class="text-sm text-gray-600 dark:text-gray-400" v-html="linkify(item.answer)"></p>
+          <p class="text-sm text-anvaya-ink/90 dark:text-gray-400" v-html="linkify(item.answer)"></p>
           <div class="mt-2 flex items-center gap-2">
             <span class="text-xs px-2 py-0.5 bg-anvaya-blue/10 dark:bg-anvaya-light/10 text-anvaya-blue dark:text-anvaya-light rounded-full">
               {{ item.category }}
@@ -62,7 +62,7 @@
 
     <!-- TV Channel List Tab Content -->
     <div v-else-if="activeTab === 'tv'" class="space-y-4">
-      <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-anvaya-gray/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-4">TV Channel List</h3>
         <!-- TV Channel Search Bar -->
         <div class="mb-4">
@@ -71,7 +71,7 @@
               v-model="tvSearchQuery"
               type="text"
               placeholder="Search channel..."
-              class="w-full px-4 py-2.5 pl-10 bg-white dark:bg-gray-800 rounded-xl border border-anvaya-gray/10 dark:border-gray-700 focus:outline-none focus:border-anvaya-blue/30 dark:focus:border-anvaya-light/30 text-sm dark:text-anvaya-light"
+              class="w-full px-4 py-2.5 pl-10 bg-white dark:bg-gray-800 rounded-2xl border border-anvaya-ink/10 dark:border-gray-700 focus:outline-none focus:border-anvaya-blue/30 dark:focus:border-anvaya-light/30 text-sm dark:text-anvaya-light"
             />
             <i class="mdi mdi-magnify absolute left-3.5 top-2.5 text-anvaya-blue/60 dark:text-anvaya-light/60 text-lg"></i>
           </div>
@@ -79,18 +79,18 @@
         <div class="overflow-x-auto">
           <table class="min-w-full text-xs text-left text-anvaya-blue dark:text-anvaya-light">
             <thead>
-              <tr class="border-b border-anvaya-gray/10 dark:border-gray-700">
+              <tr class="border-b border-anvaya-ink/10 dark:border-gray-700">
                 <th class="px-2 py-1 font-semibold">Channel</th>
                 <th class="px-2 py-1 font-semibold">Channel Name</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="channel in filteredTvChannels" :key="channel.number" class="border-b border-anvaya-gray/10 dark:border-gray-700">
+              <tr v-for="channel in filteredTvChannels" :key="channel.number" class="border-b border-anvaya-ink/10 dark:border-gray-700">
                 <td class="px-2 py-1">{{ channel.number }}</td>
                 <td class="px-2 py-1">{{ channel.name }}</td>
               </tr>
               <tr v-if="filteredTvChannels.length === 0">
-                <td colspan="2" class="text-center text-gray-500 dark:text-anvaya-light py-4">No channels found.</td>
+                <td colspan="2" class="text-center text-anvaya-ink/90 dark:text-anvaya-light py-4">No channels found.</td>
               </tr>
             </tbody>
           </table>
@@ -101,7 +101,7 @@
     <!-- Safety and Security Tab Content -->
     <div v-else-if="activeTab === 'safety'" class="space-y-4">
       <!-- Introduction -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-anvaya-gray/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Safety & Precaution</h3>
         <p class="text-xs text-anvaya-blue dark:text-anvaya-light font-light italic">
           We advise keeping in mind these recommendations for the safety and convenience of our guests while staying in the resort.
@@ -109,7 +109,7 @@
       </div>
 
       <!-- Emergency Contacts -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-anvaya-gray/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Emergency Contacts</h3>
         <div class="space-y-2 text-xs text-anvaya-blue dark:text-anvaya-light">
           <p class="text-xs">
@@ -128,7 +128,7 @@
       </div>
 
       <!-- Emergency Guidelines -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-anvaya-gray/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Your Guide to Safety</h3>
         <div class="space-y-3 text-xs text-anvaya-blue dark:text-anvaya-light">
           <div>
@@ -153,7 +153,7 @@
       </div>
 
       <!-- Safety Recommendations -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-anvaya-gray/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Safety Recommendations</h3>
         <ul class="text-xs text-anvaya-blue dark:text-anvaya-light font-light custom-list">
           <li>Avoid opening your door before confirming the visitor's identity. Call our front desk by dialling '0' from your room phone if you do not recognize the visitors</li>
@@ -172,7 +172,7 @@
     <!-- Things to Know Tab Content -->
     <div v-else-if="activeTab === 'info'" class="space-y-4">
       <!-- Do's Section -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-anvaya-gray/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Do's</h3>
         <ul class="text-xs text-anvaya-blue dark:text-anvaya-light font-light custom-list">
           <li>Keep noise levels to a minimum, especially during late hours</li>
@@ -189,7 +189,7 @@
       </div>
 
       <!-- Don'ts Section -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-anvaya-gray/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Don'ts</h3>
         <ul class="text-xs text-anvaya-blue dark:text-anvaya-light font-light custom-list">
           <li>Smoke in non-designated areas or rooms</li>
@@ -206,7 +206,7 @@
       </div>
 
       <!-- Additional Policies -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-anvaya-gray/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">Room & Amenities</h3>
         <div class="space-y-3 text-xs text-anvaya-blue dark:text-anvaya-light">
           <div>
@@ -225,7 +225,7 @@
       </div>
 
       <!-- General Rules -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-anvaya-gray/10 dark:border-gray-700">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700">
         <h3 class="text-base font-medium text-anvaya-blue dark:text-anvaya-light mb-2">General Rules</h3>
         <div class="space-y-3 text-xs text-anvaya-blue dark:text-anvaya-light">
           <div>

@@ -5,7 +5,7 @@
     <!-- FB Promotions Section -->
     <div class="mb-8 mt-4">
       <h2
-        class="text-lg font-medium text-anvaya-blue dark:text-anvaya-light mb-4"
+        class="text-xl font-bold text-anvaya-blue dark:text-anvaya-light mb-4"
       >
         Special Promotions
       </h2>
@@ -14,27 +14,27 @@
           <div
             v-for="promo in fbPromotions"
             :key="promo.id"
-            class="flex-shrink-0 w-64 bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg group hover:shadow-xl transition-all duration-300 cursor-pointer border border-anvaya-gray/10 dark:border-gray-700"
+            class="flex-shrink-0 w-64 bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm group transition-all duration-300 cursor-pointer border border-anvaya-ink/10 dark:border-gray-700"
             @click="selectedPromo = promo"
           >
             <div class="relative h-40">
               <img
                 :src="promo.image"
                 :alt="promo.title"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                class="w-full h-full object-cover transition-transform duration-500 "
               />
               <div
                 class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
               ></div>
               <div class="absolute top-2 right-2">
                 <span
-                  class="px-1.5 py-0.5 bg-anvaya-blue/90 text-[10px] rounded-full text-white"
+                  class="px-1.5 py-0.5 bg-anvaya-blue/90 text-xs rounded-full text-white"
                 >
                   {{ promo.validUntil }}
                 </span>
               </div>
               <div class="absolute inset-x-0 bottom-0 p-3 text-white">
-                <h3 class="font-medium text-[11px] uppercase">
+                <h3 class="font-semibold text-[15px]">
                   {{ promo.title }}
                 </h3>
               </div>
@@ -51,7 +51,7 @@
     >
       <div class="min-h-screen px-4 flex items-center justify-center">
         <div
-          class="relative bg-white dark:bg-gray-800 rounded-xl w-full max-w-md my-8 border border-anvaya-gray/10 dark:border-gray-700"
+          class="relative bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md my-8 border border-anvaya-ink/10 dark:border-gray-700"
           @click.stop
         >
           <div class="relative h-48">
@@ -86,11 +86,11 @@
             </h3>
             <p
               v-if="selectedPromo.price"
-              class="text-lg font-medium text-anvaya-blue/80 dark:text-anvaya-light/80 mb-3"
+              class="text-xl font-bold text-anvaya-blue/80 dark:text-anvaya-light/80 mb-3"
             >
               {{ selectedPromo.price }}
             </p>
-            <p class="text-gray-600 dark:text-gray-400 mb-4">
+            <p class="text-anvaya-ink/90 dark:text-gray-400 mb-4">
               {{ selectedPromo.description }}
             </p>
             <button
@@ -107,7 +107,7 @@
     <div
       v-for="venue in diningVenues"
       :key="venue.id"
-      class="mb-8 bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-anvaya-gray/10 dark:border-gray-700"
+      class="mb-8 bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm border border-anvaya-ink/10 dark:border-gray-700"
     >
       <div class="flex flex-col md:flex-row">
         <div class="md:w-1/2">
@@ -130,10 +130,10 @@
           >
             {{ venue.name }}
           </h2>
-          <p class="text-gray-600 dark:text-gray-400 mb-4">
+          <p class="text-anvaya-ink/90 dark:text-gray-400 mb-4">
             {{ venue.description }}
           </p>
-          <div class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+          <div class="space-y-2 text-sm text-anvaya-ink/90 dark:text-gray-400">
             <div>
               <i class="mdi mdi-clock-outline mr-1"></i> Open Daily:
               {{ venue.hours }}

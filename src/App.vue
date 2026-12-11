@@ -55,7 +55,10 @@ trackEvent('user_action', 'button_click', 'login_button');
 
   <Transition name="fade">
     <div v-if="showContent || isBackoffice">
-      <main class="min-h-screen bg-white dark:bg-gray-900">
+      <main
+        class="min-h-screen"
+        :class="isBackoffice ? 'bg-white' : 'bg-anvaya-mist pb-[calc(84px+env(safe-area-inset-bottom))] dark:bg-gray-900'"
+      >
         <router-view v-slot="{ Component }">
           <Transition name="page" mode="out-in">
             <component :is="Component" />

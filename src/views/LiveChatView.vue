@@ -15,29 +15,29 @@
           <div v-for="message in messages" :key="message.id" class="flex gap-3">
             <div 
               :class="[
-                'max-w-[80%] rounded-xl p-3',
+                'max-w-[80%] rounded-2xl p-3',
                 message.role === 'user' ? 
                   'ml-auto bg-anvaya-blue text-white' : 
                   'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100'
               ]"
             >
               <p class="text-sm" v-html="formatMessage(message.text)"></p>
-              <span class="text-[10px] opacity-70 mt-1 block">
+              <span class="text-xs opacity-70 mt-1 block">
                 {{ new Date(message.timestamp).toLocaleTimeString() }}
               </span>
             </div>
           </div>
 
           <!-- Inline Booking Form -->
-          <div v-if="showBookingForm" class="bg-gray-100 dark:bg-gray-800/50 rounded-xl p-3 space-y-3">
+          <div v-if="showBookingForm" class="bg-gray-100 dark:bg-gray-800/50 rounded-2xl p-3 space-y-3">
             <!-- Venue Info -->
-            <div class="text-xs text-gray-600 dark:text-gray-400 mb-2">
+            <div class="text-xs text-anvaya-ink/90 dark:text-gray-400 mb-2">
               Booking for: {{ bookingVenue }}
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Date</label>
+                <label class="block text-xs font-medium text-anvaya-ink/90 dark:text-gray-300 mb-1">Date</label>
                 <input
                   v-model="bookingForm.date"
                   type="date"
@@ -45,7 +45,7 @@
                 />
               </div>
               <div>
-                <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Time</label>
+                <label class="block text-xs font-medium text-anvaya-ink/90 dark:text-gray-300 mb-1">Time</label>
                 <input
                   v-model="bookingForm.time"
                   type="time"
@@ -57,7 +57,7 @@
             <!-- Guest Details -->
             <div class="space-y-3">
               <div>
-                <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Name</label>
+                <label class="block text-xs font-medium text-anvaya-ink/90 dark:text-gray-300 mb-1">Name</label>
                 <input
                   v-model="bookingForm.name"
                   type="text"
@@ -66,7 +66,7 @@
               </div>
               <div class="grid grid-cols-12 gap-3">
                 <div class="col-span-2">
-                  <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Guests</label>
+                  <label class="block text-xs font-medium text-anvaya-ink/90 dark:text-gray-300 mb-1">Guests</label>
                   <input
                     v-model="bookingForm.guests"
                     type="number"
@@ -74,7 +74,7 @@
                   />
                 </div>
                 <div class="col-span-5">
-                  <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Phone</label>
+                  <label class="block text-xs font-medium text-anvaya-ink/90 dark:text-gray-300 mb-1">Phone</label>
                   <input
                     v-model="bookingForm.phone"
                     type="tel"
@@ -83,7 +83,7 @@
                   />
                 </div>
                 <div class="col-span-5">
-                  <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                  <label class="block text-xs font-medium text-anvaya-ink/90 dark:text-gray-300 mb-1">Email</label>
                   <input
                     v-model="bookingForm.email"
                     type="email"
@@ -94,7 +94,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Special Requests</label>
+              <label class="block text-xs font-medium text-anvaya-ink/90 dark:text-gray-300 mb-1">Special Requests</label>
               <textarea
                 v-model="bookingForm.specialRequests"
                 class="w-full px-2 py-1 text-xs rounded-lg border border-gray-200 dark:border-gray-600 h-12 resize-none bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
@@ -102,7 +102,7 @@
             </div>
             <div class="flex justify-end gap-2">
               <button
-                class="px-3 py-1 text-xs rounded-lg border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+                class="px-3 py-1 text-xs rounded-lg border border-gray-200 dark:border-gray-600 text-anvaya-ink/90 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50"
                 @click="showBookingForm = false"
               >
                 Cancel
@@ -118,7 +118,7 @@
 
           <!-- Typing Indicator -->
           <div v-if="isTyping" class="flex gap-3">
-            <div class="bg-gray-100 dark:bg-gray-800 rounded-xl p-3">
+            <div class="bg-gray-100 dark:bg-gray-800 rounded-2xl p-3">
               <div class="flex gap-1">
                 <div class="w-2 h-2 bg-anvaya-blue/60 rounded-full animate-bounce"></div>
                 <div class="w-2 h-2 bg-anvaya-blue/60 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
@@ -135,11 +135,11 @@
               v-model="newMessage"
               type="text"
               placeholder="Type your message..."
-              class="flex-1 px-4 py-2 rounded-xl border border-anvaya-gray/10 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-anvaya-blue/30"
+              class="flex-1 px-4 py-2 rounded-2xl border border-anvaya-ink/10 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-anvaya-blue/30"
             />
             <button
               type="submit"
-              class="px-4 py-2 bg-anvaya-blue text-white rounded-xl hover:bg-anvaya-blue/90 transition-colors"
+              class="px-4 py-2 bg-anvaya-blue text-white rounded-2xl hover:bg-anvaya-blue/90 transition-colors"
             >
               <i class="mdi mdi-send"></i>
             </button>

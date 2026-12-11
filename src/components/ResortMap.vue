@@ -1,10 +1,10 @@
 <template>
   <div class="resort-map relative">
-    <div id="map" class="h-[70vh] w-full rounded-xl overflow-hidden"></div>
+    <div id="map" class="h-[70vh] w-full rounded-2xl overflow-hidden"></div>
 
     <!-- Location Button -->
     <button
-      class="absolute bottom-4 right-4 z-[400] p-3 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+      class="absolute bottom-4 right-4 z-[400] p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
       :class="{ 'text-anvaya-blue': isLocating }"
       @click="centerOnLocation"
     >
@@ -13,7 +13,7 @@
 
     <!-- Category Filter Overlay -->
     <div class="absolute top-4 left-1/2 -translate-x-1/2 z-[400]">
-      <div class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full shadow-lg border border-gray-100 dark:border-gray-700 p-1.5">
+      <div class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full shadow-sm border border-gray-100 dark:border-gray-700 p-1.5">
         <div class="flex items-center gap-1">
           <button
             v-for="category in categories"
@@ -22,7 +22,7 @@
             :class="[
               activeCategories.includes(category)
                 ? 'bg-anvaya-blue text-white'
-                : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300',
+                : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-anvaya-ink/90 dark:text-gray-300',
             ]"
             @click="toggleCategory(category)"
           >
@@ -35,7 +35,7 @@
             </span>
             <!-- Tooltip -->
             <span 
-              class="absolute left-1/2 -translate-x-1/2 -bottom-8 bg-gray-900/90 text-white px-2 py-1 rounded text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity"
+              class="absolute left-1/2 -translate-x-1/2 -bottom-8 bg-gray-900/90 text-white px-2 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity"
             >
               {{ category.charAt(0).toUpperCase() + category.slice(1) }}
             </span>
@@ -128,7 +128,7 @@ const createCustomIcon = (point: MapPoint) => {
   return L.divIcon({
     html: `
       <div class="flex flex-col items-center">
-        <span class="text-[10px] bg-white/90 px-1 py-0.5 rounded-full shadow-sm mb-0.5 whitespace-nowrap">
+        <span class="text-xs bg-white/90 px-1 py-0.5 rounded-full shadow-sm mb-0.5 whitespace-nowrap">
           ${point.name}
         </span>
         <div class="custom-marker" style="color: ${categoryColors[point.category]}">
@@ -239,7 +239,7 @@ async function centerOnLocation() {
     // Add location marker
     locationMarker.value = L.marker([latitude, longitude], {
       icon: L.divIcon({
-        html: '<div class="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-lg"></div>',
+        html: '<div class="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-sm"></div>',
         className: 'location-marker',
         iconSize: [16, 16],
         iconAnchor: [8, 8]

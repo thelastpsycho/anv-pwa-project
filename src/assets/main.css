@@ -3,5 +3,21 @@
 @tailwind utilities;
 
 #app {
-  @apply min-h-screen bg-white;
+  @apply min-h-screen bg-anvaya-mist text-anvaya-ink dark:bg-gray-900 dark:text-gray-100;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, Inter, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Dark-mode safety net: brand-ink text/tints that have no dark: variant
+   would be unreadable on the night background, so lift them to the light brand blue. */
+.dark .text-anvaya-blue,
+.dark .text-anvaya-ink {
+  color: #b3c8cf;
+}
+.dark .bg-anvaya-blue\/5,
+.dark .bg-anvaya-blue\/10 {
+  background-color: rgba(179, 200, 207, 0.12);
+}
+.dark .border-anvaya-ink\/10 {
+  border-color: rgba(255, 255, 255, 0.08);
 }

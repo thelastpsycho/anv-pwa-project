@@ -173,10 +173,10 @@ const handleSubmit = async () => {
 <template>
   <div v-if="isOpen" class="fixed inset-0 bg-black/50 z-50 overflow-y-auto">
     <div class="min-h-screen px-4 py-4 flex items-center justify-center">
-      <div class="relative bg-white dark:bg-gray-800 rounded-lg w-full max-w-sm shadow-lg">
+      <div class="relative bg-white dark:bg-gray-800 rounded-lg w-full max-w-sm shadow-sm">
         <!-- Header -->
         <div class="p-4 pb-3 border-b dark:border-gray-700">
-          <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+          <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">
             Table Reservation
           </h3>
         </div>
@@ -186,7 +186,7 @@ const handleSubmit = async () => {
           <div class="grid grid-cols-2 gap-4">
             <!-- Date & Time -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label class="block text-sm font-medium text-anvaya-ink/90 dark:text-gray-300 mb-1">
                 Date
               </label>
               <input
@@ -196,7 +196,7 @@ const handleSubmit = async () => {
               />
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label class="block text-sm font-medium text-anvaya-ink/90 dark:text-gray-300 mb-1">
                 Time
               </label>
               <input
@@ -209,7 +209,7 @@ const handleSubmit = async () => {
 
           <!-- Guests -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label class="block text-sm font-medium text-anvaya-ink/90 dark:text-gray-300 mb-1">
               Number of Guests
             </label>
             <input
@@ -221,7 +221,7 @@ const handleSubmit = async () => {
 
           <!-- Special Requests -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label class="block text-sm font-medium text-anvaya-ink/90 dark:text-gray-300 mb-1">
               Special Requests (Optional)
             </label>
             <textarea

@@ -47,7 +47,7 @@ class="px-4 pb-12 space-y-6"
       ]"
     >
       <!-- Featured Service (Sakanti Spa) -->
-      <!-- <div v-if="wellnessServices[0]" class="relative overflow-hidden rounded-2xl shadow-lg">
+      <!-- <div v-if="wellnessServices[0]" class="relative overflow-hidden rounded-2xl shadow-sm">
         <div class="relative h-[300px]">
           <img
             :src="wellnessServices[0].image"
@@ -64,7 +64,7 @@ class="px-4 pb-12 space-y-6"
             <p class="text-white text-sm mb-4">{{ wellnessServices[0].description }}</p>
             <button
               @click="handleBookNow('Sakanti Spa')"
-              class="bg-white text-anvaya-blue px-6 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
+              class="bg-white !text-[#3d5a64] px-6 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
             >
               Book Treatment
             </button>
@@ -77,7 +77,7 @@ class="px-4 pb-12 space-y-6"
         <div
           v-for="service in wellnessServices.slice(1)"
           :key="service.id"
-          class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md border border-gray-100 dark:border-gray-700"
+          class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700"
         >
           <div class="relative h-48">
             <img
@@ -103,7 +103,7 @@ class="px-4 pb-12 space-y-6"
                 </p>
               </template>
 
-              <p class="text-gray-600 dark:text-gray-300 text-sm">
+              <p class="text-anvaya-ink/90 dark:text-gray-300 text-sm">
                 {{ service.description }}
               </p>
             </div>

@@ -1,13 +1,13 @@
 <template>
   <div class="w-full my-8 py-8">
-    <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-sm border border-anvaya-gray/10 dark:border-gray-700 transition-all duration-300 overflow-hidden">
+    <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-sm border border-anvaya-ink/10 dark:border-gray-700 transition-all duration-300 overflow-hidden">
       <div class="p-4">
         <div class="flex flex-col items-start text-left">
           <!-- Title and Description -->
-          <h2 class="text-lg font-medium text-anvaya-blue dark:text-anvaya-light mb-1 tracking-tight">
+          <h2 class="text-xl font-bold text-anvaya-blue dark:text-anvaya-light mb-1 tracking-tight">
             Stay Connected
           </h2>
-          <p class="text-gray-500 dark:text-gray-400 mb-3 text-sm leading-relaxed">
+          <p class="text-anvaya-ink/90 dark:text-gray-400 mb-3 text-sm leading-relaxed">
             Join our newsletter for exclusive updates, special offers, and insights from The Anvaya Bali.
           </p>
 
@@ -37,7 +37,7 @@
                   type="email"
                   :disabled="isSubmitting"
                   :class="[
-                    'w-full px-4 py-2.5 rounded-xl border transition-all duration-200',
+                    'w-full px-4 py-2.5 rounded-2xl border transition-all duration-200',
                     'focus:outline-none focus:ring-2',
                     isSubmitting
                       ? 'border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/50 cursor-not-allowed'
@@ -52,7 +52,7 @@
                   type="submit"
                   :disabled="isSubmitting || !email.trim()"
                   :class="[
-                    'absolute right-1 top-1 bottom-1 py-2 px-5 text-white rounded-xl transition-all duration-200 font-medium text-sm',
+                    'absolute right-1 top-1 bottom-1 py-2 px-5 text-white rounded-2xl transition-all duration-200 font-medium text-sm',
                     isSubmitting || !email.trim()
                       ? 'bg-gray-400 cursor-not-allowed'
                       : 'bg-anvaya-blue hover:bg-anvaya-blue/90 focus:outline-none focus:ring-2 focus:ring-anvaya-blue',
@@ -70,7 +70,7 @@
 
           <!-- Terms and Conditions Agreement -->
           <div class="w-full mt-1">
-            <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+            <p class="text-xs text-anvaya-ink/90 dark:text-gray-400 leading-relaxed">
               By clicking "Subscribe", you agree to the
               <router-link
                 to="/terms-and-conditions"

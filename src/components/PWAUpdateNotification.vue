@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="showNotification"
-    class="fixed bottom-20 left-4 right-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-anvaya-gray/10 dark:border-gray-700 p-4 flex items-center justify-between"
+    class="fixed bottom-20 left-4 right-4 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-anvaya-ink/10 dark:border-gray-700 p-4 flex items-center justify-between"
   >
     <div class="flex items-center gap-3">
       <i

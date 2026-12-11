@@ -21,7 +21,7 @@
                 <input
                   v-model="roomNumber"
                   type="text"
-                  class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-anvaya-gray/10 dark:border-gray-700 focus:outline-none focus:border-anvaya-blue/30 dark:focus:border-anvaya-light/30 bg-white/50 dark:bg-gray-800/50 text-anvaya-blue dark:text-anvaya-light"
+                  class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-anvaya-ink/10 dark:border-gray-700 focus:outline-none focus:border-anvaya-blue/30 dark:focus:border-anvaya-light/30 bg-white/50 dark:bg-gray-800/50 text-anvaya-blue dark:text-anvaya-light"
                   placeholder="Enter room number"
                 />
               </div>
@@ -35,7 +35,7 @@
                 <input
                   v-model="password"
                   :type="showPassword ? 'text' : 'password'"
-                  class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-anvaya-gray/10 dark:border-gray-700 focus:outline-none focus:border-anvaya-blue/30 dark:focus:border-anvaya-light/30 bg-white/50 dark:bg-gray-800/50 text-anvaya-blue dark:text-anvaya-light"
+                  class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-anvaya-ink/10 dark:border-gray-700 focus:outline-none focus:border-anvaya-blue/30 dark:focus:border-anvaya-light/30 bg-white/50 dark:bg-gray-800/50 text-anvaya-blue dark:text-anvaya-light"
                   placeholder="Enter password"
                 />
                 <button
@@ -72,13 +72,13 @@
 
           <div class="mt-8 text-center">
             <div
-              class="bg-anvaya-blue/5 rounded-xl p-4 flex items-start gap-3 text-left"
+              class="bg-anvaya-blue/5 rounded-2xl p-4 flex items-start gap-3 text-left"
             >
               <i
                 class="mdi mdi-information text-anvaya-blue text-xl mt-0.5"
               ></i>
               <div>
-                <p class="text-sm text-gray-600 leading-relaxed">
+                <p class="text-sm text-anvaya-ink/90 leading-relaxed">
                   For assistance with your login credentials, please contact our
                   front desk or dial
                   <span class="text-anvaya-blue font-medium">Extension 0</span>
@@ -93,7 +93,7 @@
       <!-- Logged In View -->
       <div v-else class="mt-8 max-w-sm mx-auto">
         <div
-          class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-anvaya-gray/10 dark:border-gray-700"
+          class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-anvaya-ink/10 dark:border-gray-700"
         >
           <div class="text-center mb-6">
             <div
@@ -108,7 +108,7 @@
             >
               Room {{ authStore.roomNumber }}
             </h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+            <p class="text-sm text-anvaya-ink/90 dark:text-gray-400 mt-1">
               {{ authStore.credentials?.isAdmin ? "Administrator" : "Guest" }}
             </p>
           </div>

@@ -27,7 +27,7 @@
         v-for="period in timePeriods"
         :key="period.value"
         :class="[
-          'px-2.5 py-1 rounded-lg text-[10px] whitespace-nowrap transition-colors flex-1',
+          'px-2.5 py-1 rounded-lg text-xs whitespace-nowrap transition-colors flex-1',
           selectedPeriod === period.value
             ? 'bg-anvaya-blue text-white'
             : 'bg-anvaya-blue/10 text-anvaya-blue hover:bg-anvaya-blue/20'
@@ -43,7 +43,7 @@
       <div
         v-for="activity in filteredActivities"
         :key="activity.id"
-        class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-anvaya-gray/10 dark:border-gray-700"
+        class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm border border-anvaya-ink/10 dark:border-gray-700"
       >
         <div class="relative h-40">
           <img
@@ -61,10 +61,10 @@
         </div>
 
         <div class="p-4">
-          <h3 class="text-lg font-medium text-anvaya-blue dark:text-anvaya-light mb-1">
+          <h3 class="text-xl font-bold text-anvaya-blue dark:text-anvaya-light mb-1">
             {{ activity.title }}
           </h3>
-          <p class="text-gray-600 dark:text-gray-400 mb-3 text-sm line-clamp-2">
+          <p class="text-anvaya-ink/90 dark:text-gray-400 mb-3 text-sm line-clamp-2">
             {{ activity.description }}
           </p>
 

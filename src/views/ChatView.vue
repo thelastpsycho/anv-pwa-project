@@ -82,7 +82,7 @@ const handleChatOption = (option: ChatOption) => {
         <div
           v-for="option in chatOptions"
           :key="option.id"
-          class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-anvaya-gray/10 dark:border-gray-700 hover:shadow-md transition-all duration-300"
+          class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-anvaya-ink/10 dark:border-gray-700 transition-all duration-300"
           :class="{
             'opacity-50': option.requiresAuth && !authStore.isAuthenticated,
           }"
@@ -90,7 +90,7 @@ const handleChatOption = (option: ChatOption) => {
         >
           <div class="flex items-center gap-4">
             <div
-              class="w-12 h-12 rounded-xl bg-anvaya-blue/5 dark:bg-anvaya-light/5 flex items-center justify-center"
+              class="w-12 h-12 rounded-2xl bg-anvaya-blue/5 dark:bg-anvaya-light/5 flex items-center justify-center"
             >
               <i
                 :class="[
@@ -101,11 +101,11 @@ const handleChatOption = (option: ChatOption) => {
             </div>
             <div class="flex-1">
               <h3
-                class="text-lg font-medium text-anvaya-blue dark:text-anvaya-light"
+                class="text-xl font-bold text-anvaya-blue dark:text-anvaya-light"
               >
                 {{ option.title }}
               </h3>
-              <p class="text-sm text-gray-600 dark:text-gray-400">
+              <p class="text-sm text-anvaya-ink/90 dark:text-gray-400">
                 {{ option.description }}
               </p>
             </div>
@@ -118,13 +118,13 @@ const handleChatOption = (option: ChatOption) => {
         </div>
       </div>
 
-      <div class="mt-8 p-4 bg-anvaya-blue/5 dark:bg-anvaya-light/5 rounded-xl">
+      <div class="mt-8 p-4 bg-anvaya-blue/5 dark:bg-anvaya-light/5 rounded-2xl">
         <h4
           class="text-sm font-medium text-anvaya-blue dark:text-anvaya-light mb-2"
         >
           Operating Hours
         </h4>
-        <p class="text-sm text-gray-600 dark:text-gray-400">
+        <p class="text-sm text-anvaya-ink/90 dark:text-gray-400">
           Our guest service team is available 24/7 to assist you with any
           inquiries.
         </p>

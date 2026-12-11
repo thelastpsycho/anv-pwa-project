@@ -42,14 +42,14 @@ onUnmounted(() => {
       <!-- Modal -->
       <div class="absolute inset-0 flex items-center justify-center p-4">
         <div
-          class="relative w-full max-w-sm mx-auto bg-white rounded-2xl shadow-xl overflow-hidden"
+          class="relative w-full max-w-sm mx-auto bg-white rounded-2xl shadow-sm overflow-hidden"
           @click.stop
         >
           <!-- Header -->
           <div
             class="flex items-center justify-between p-4 border-b border-anvaya-gray/20"
           >
-            <h3 class="text-lg font-medium text-anvaya-blue">{{ title }}</h3>
+            <h3 class="text-xl font-bold text-anvaya-blue">{{ title }}</h3>
             <button
               class="p-1 text-anvaya-blue/60 hover:text-anvaya-blue transition-colors"
               @click="emit('close')"

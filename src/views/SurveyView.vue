@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useRouter } from "vue-router";
+import PageHeader from "@/components/PageHeader.vue";
 
 const router = useRouter();
 
@@ -46,24 +47,18 @@ const handleSubmit = async () => {
 };
 
 const goBack = () => {
-  router.back();
+  if (window.history.state?.back) router.back();
+  else router.push({ name: "home" });
 };
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-8 px-4">
+  <PageHeader title="Feedback" />
+  <div class="px-4 pb-8 pt-4">
     <div class="max-w-2xl mx-auto">
-      <!-- Back Button -->
-      <button
-        @click="goBack"
-        class="mb-6 flex items-center gap-2 text-anvaya-blue dark:text-anvaya-light hover:underline"
-      >
-        <i class="mdi mdi-arrow-left"></i>
-        <span>Back</span>
-      </button>
 
       <!-- Thank You State -->
-      <div v-if="showThankYou" class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-12 text-center">
+      <div v-if="showThankYou" class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm p-12 text-center">
         <div class="mb-6 flex justify-center">
           <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
             <i class="mdi mdi-check-circle text-5xl text-green-500 dark:text-green-400"></i>
@@ -72,16 +67,16 @@ const goBack = () => {
         <h2 class="text-3xl font-semibold text-anvaya-blue dark:text-anvaya-light mb-3">
           Thank You!
         </h2>
-        <p class="text-lg text-gray-600 dark:text-gray-400 mb-2">
+        <p class="text-lg text-anvaya-ink/90 dark:text-gray-400 mb-2">
           Your feedback helps us improve your experience.
         </p>
-        <p class="text-sm text-gray-500 dark:text-gray-500">
+        <p class="text-sm text-anvaya-ink/90 dark:text-gray-500">
           Redirecting you back to the home page...
         </p>
       </div>
 
       <!-- Survey Form -->
-      <div v-else class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+      <div v-else class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm overflow-hidden">
         <!-- Header -->
         <div class="bg-gradient-to-r from-anvaya-blue to-anvaya-blue/80 dark:from-anvaya-light dark:to-anvaya-light/80 px-6 py-8">
           <div class="flex items-center gap-4 mb-3">
@@ -104,7 +99,7 @@ const goBack = () => {
           <form @submit.prevent="handleSubmit" class="space-y-8">
             <!-- Question 1 -->
             <div class="space-y-3">
-              <label for="missingFacility" class="flex items-start gap-2 text-base font-medium text-gray-700 dark:text-gray-200">
+              <label for="missingFacility" class="flex items-start gap-2 text-base font-medium text-anvaya-ink/90 dark:text-gray-200">
                 <span class="flex-shrink-0 w-6 h-6 bg-anvaya-blue dark:bg-anvaya-light text-white rounded-full flex items-center justify-center text-sm">1</span>
                 <span class="flex-1">What facility or experience do you feel is missing at our hotel?</span>
                 <span class="text-red-500">*</span>
@@ -114,14 +109,14 @@ const goBack = () => {
                 v-model="missingFacility"
                 rows="4"
                 required
-                class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-anvaya-blue/50 focus:border-anvaya-blue dark:focus:ring-anvaya-light/50 dark:focus:border-anvaya-light text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors resize-none"
+                class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl focus:ring-2 focus:ring-anvaya-blue/50 focus:border-anvaya-blue dark:focus:ring-anvaya-light/50 dark:focus:border-anvaya-light text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors resize-none"
                 placeholder="Share your thoughts here..."
               ></textarea>
             </div>
 
             <!-- Question 2 -->
             <div class="space-y-3">
-              <label for="whyImprove" class="flex items-start gap-2 text-base font-medium text-gray-700 dark:text-gray-200">
+              <label for="whyImprove" class="flex items-start gap-2 text-base font-medium text-anvaya-ink/90 dark:text-gray-200">
                 <span class="flex-shrink-0 w-6 h-6 bg-anvaya-blue dark:bg-anvaya-light text-white rounded-full flex items-center justify-center text-sm">2</span>
                 <span class="flex-1">Why would this improve your stay?</span>
                 <span class="text-red-500">*</span>
@@ -131,7 +126,7 @@ const goBack = () => {
                 v-model="whyImprove"
                 rows="4"
                 required
-                class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-anvaya-blue/50 focus:border-anvaya-blue dark:focus:ring-anvaya-light/50 dark:focus:border-anvaya-light text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors resize-none"
+                class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl focus:ring-2 focus:ring-anvaya-blue/50 focus:border-anvaya-blue dark:focus:ring-anvaya-light/50 dark:focus:border-anvaya-light text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors resize-none"
                 placeholder="How does this add value for you?"
               ></textarea>
             </div>
@@ -141,14 +136,14 @@ const goBack = () => {
               <button
                 type="button"
                 @click="goBack"
-                class="px-6 py-3 text-base font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl transition-colors"
+                class="px-6 py-3 text-base font-medium text-anvaya-ink/90 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-2xl transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 :disabled="isSubmitting || !missingFacility.trim() || !whyImprove.trim()"
-                class="flex-1 px-6 py-3 text-base font-medium text-white bg-anvaya-blue hover:bg-anvaya-blue/90 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl transition-colors shadow-md flex items-center justify-center"
+                class="flex-1 px-6 py-3 text-base font-medium text-white bg-anvaya-blue hover:bg-anvaya-blue/90 disabled:opacity-50 disabled:cursor-not-allowed rounded-2xl transition-colors shadow-sm flex items-center justify-center"
               >
                 <i v-if="isSubmitting" class="mdi mdi-loading mdi-spin mr-2"></i>
                 <span v-else class="flex items-center gap-2">
@@ -162,14 +157,14 @@ const goBack = () => {
       </div>
 
       <!-- Info Box -->
-      <div class="mt-6 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-xl p-4">
+      <div class="mt-6 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-2xl p-4">
         <div class="flex items-start gap-3">
           <i class="mdi mdi-information-outline text-anvaya-blue dark:text-anvaya-light text-xl flex-shrink-0 mt-0.5"></i>
           <div>
             <h3 class="text-sm font-medium text-anvaya-blue dark:text-anvaya-light mb-1">
               Your Privacy Matters
             </h3>
-            <p class="text-xs text-gray-600 dark:text-gray-400">
+            <p class="text-xs text-anvaya-ink/90 dark:text-gray-400">
               Your feedback is submitted securely and will be used to improve our services. We appreciate you taking the time to share your thoughts with us.
             </p>
           </div>

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-anvaya-gray/10 dark:border-gray-700 hover:shadow-xl transition-all duration-300"
+    class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm border border-anvaya-ink/10 dark:border-gray-700 transition-all duration-300"
   >
     <div class="relative">
       <img :src="image" :alt="title" class="w-full h-64 object-cover" />
@@ -14,7 +14,7 @@
       >
         {{ title }}
       </h3>
-      <p class="text-gray-600 dark:text-gray-400">
+      <p class="text-anvaya-ink/90 dark:text-gray-400">
         {{ description }}
       </p>
       <slot></slot>

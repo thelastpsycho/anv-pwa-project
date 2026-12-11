@@ -75,7 +75,7 @@ const handleSubmit = () => {
 
       <!-- Modal Content -->
       <div
-        class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden"
+        class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-sm overflow-hidden"
         @click.stop
       >
         <!-- Thank You State -->
@@ -88,7 +88,7 @@ const handleSubmit = () => {
           <h3 class="text-2xl font-semibold text-anvaya-blue dark:text-anvaya-light mb-2">
             Thank You!
           </h3>
-          <p class="text-gray-600 dark:text-gray-400">
+          <p class="text-anvaya-ink/90 dark:text-gray-400">
             Your feedback helps us improve your experience.
           </p>
         </div>
@@ -101,7 +101,7 @@ const handleSubmit = () => {
               <h3 class="text-xl font-semibold text-anvaya-blue dark:text-anvaya-light">
                 We Value Your Feedback
               </h3>
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+              <p class="text-xs text-anvaya-ink/90 dark:text-gray-400 mt-1">
                 Help us elevate your experience.
               </p>
             </div>
@@ -118,7 +118,7 @@ const handleSubmit = () => {
             <form @submit.prevent="handleSubmit" class="space-y-6">
               <!-- Question 1 -->
               <div class="space-y-2">
-                <label for="missingFacility" class="block text-sm font-medium text-gray-700 dark:text-gray-200">
+                <label for="missingFacility" class="block text-sm font-medium text-anvaya-ink/90 dark:text-gray-200">
                   1. What facility or experience do you feel is missing at our hotel? <span class="text-red-500">*</span>
                 </label>
                 <textarea
@@ -126,14 +126,14 @@ const handleSubmit = () => {
                   v-model="missingFacility"
                   rows="3"
                   required
-                  class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-anvaya-blue/50 focus:border-anvaya-blue dark:focus:ring-anvaya-light/50 dark:focus:border-anvaya-light text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors resize-none"
+                  class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl focus:ring-2 focus:ring-anvaya-blue/50 focus:border-anvaya-blue dark:focus:ring-anvaya-light/50 dark:focus:border-anvaya-light text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors resize-none"
                   placeholder="Share your thoughts here..."
                 ></textarea>
               </div>
 
               <!-- Question 2 -->
               <div class="space-y-2">
-                <label for="whyImprove" class="block text-sm font-medium text-gray-700 dark:text-gray-200">
+                <label for="whyImprove" class="block text-sm font-medium text-anvaya-ink/90 dark:text-gray-200">
                   2. Why would this improve your stay? <span class="text-red-500">*</span>
                 </label>
                 <textarea
@@ -141,7 +141,7 @@ const handleSubmit = () => {
                   v-model="whyImprove"
                   rows="3"
                   required
-                  class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-anvaya-blue/50 focus:border-anvaya-blue dark:focus:ring-anvaya-light/50 dark:focus:border-anvaya-light text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors resize-none"
+                  class="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl focus:ring-2 focus:ring-anvaya-blue/50 focus:border-anvaya-blue dark:focus:ring-anvaya-light/50 dark:focus:border-anvaya-light text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors resize-none"
                   placeholder="How does this add value for you?"
                 ></textarea>
               </div>
@@ -151,14 +151,14 @@ const handleSubmit = () => {
                 <button
                   type="button"
                   @click="emit('close')"
-                  class="px-5 py-2.5 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl transition-colors"
+                  class="px-5 py-2.5 text-sm font-medium text-anvaya-ink/90 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded-2xl transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   :disabled="isSubmitting || !missingFacility.trim() || !whyImprove.trim()"
-                  class="px-5 py-2.5 text-sm font-medium text-white bg-anvaya-blue hover:bg-anvaya-blue/90 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl transition-colors shadow-md flex items-center justify-center min-w-[120px]"
+                  class="px-5 py-2.5 text-sm font-medium text-white bg-anvaya-blue hover:bg-anvaya-blue/90 disabled:opacity-50 disabled:cursor-not-allowed rounded-2xl transition-colors shadow-sm flex items-center justify-center min-w-[120px]"
                 >
                   <i v-if="isSubmitting" class="mdi mdi-loading mdi-spin mr-2"></i>
                   <span v-else>Submit Feedback</span>

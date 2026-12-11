@@ -73,7 +73,7 @@ const goBack = () => {
         </div>
         <div>
           <h3 class="font-medium text-anvaya-blue">Opening Hours</h3>
-          <p class="text-gray-600">{{ amenity.details.openHours }}</p>
+          <p class="text-anvaya-ink/90">{{ amenity.details.openHours }}</p>
         </div>
       </div>
 
@@ -83,7 +83,7 @@ const goBack = () => {
         </div>
         <div>
           <h3 class="font-medium text-anvaya-blue">Price Range</h3>
-          <p class="text-gray-600">{{ amenity.details.priceRange }}</p>
+          <p class="text-anvaya-ink/90">{{ amenity.details.priceRange }}</p>
         </div>
       </div>
 
@@ -93,7 +93,7 @@ const goBack = () => {
         </div>
         <div>
           <h3 class="font-medium text-anvaya-blue">About</h3>
-          <p class="text-gray-600 mt-1">{{ amenity.details.description }}</p>
+          <p class="text-anvaya-ink/90 mt-1">{{ amenity.details.description }}</p>
         </div>
       </div>
 
@@ -107,7 +107,7 @@ const goBack = () => {
             <li
               v-for="highlight in amenity.details.highlights"
               :key="highlight"
-              class="flex items-center space-x-2 text-gray-600"
+              class="flex items-center space-x-2 text-anvaya-ink/90"
             >
               <span class="w-1.5 h-1.5 rounded-full bg-anvaya-blue/40"></span>
               <span>{{ highlight }}</span>
@@ -117,7 +117,7 @@ const goBack = () => {
       </div>
 
       <button
-        class="w-full py-4 bg-anvaya-blue text-white rounded-xl font-medium hover:bg-anvaya-blue/90 transition-colors mt-8"
+        class="w-full py-4 bg-anvaya-blue text-white rounded-2xl font-medium hover:bg-anvaya-blue/90 transition-colors mt-8"
       >
         Make a Reservation
       </button>

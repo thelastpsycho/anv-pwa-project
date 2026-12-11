@@ -9,7 +9,8 @@ export default {
     extend: {
       colors: {
         anvaya: {
-          blue: "#89a8b2",
+          blue: "#3d5a64", // brand ink (was #89a8b2, too light for text on white)
+          sky: "#89a8b2",
           light: "#b3c8cf",
           gray: "#e5e1da",
           cream: "#f1f0e8",

@@ -1,18 +1,13 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-anvaya-light/10 via-white to-anvaya-blue/5 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-    <div class="container mx-auto px-4 py-8 max-w-4xl">
-      <!-- Header -->
-      <div class="text-center mb-8">
-        <h1 class="text-3xl font-bold text-anvaya-blue dark:text-anvaya-light mb-4">
-          Terms and Conditions
-        </h1>
-        <p class="text-gray-600 dark:text-gray-400">
-          Last updated: {{ new Date().toLocaleDateString() }}
-        </p>
-      </div>
+  <div class="min-h-screen">
+    <PageHeader title="Terms & Conditions" />
+    <div class="container mx-auto px-4 pb-8 pt-4 max-w-4xl">
+      <p class="mb-4 px-1 text-sm text-anvaya-ink/90 dark:text-gray-400">
+        Last updated: {{ new Date().toLocaleDateString() }}
+      </p>
 
       <!-- Content -->
-      <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-sm border border-anvaya-gray/10 dark:border-gray-700 p-8">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-6">
         <div class="prose prose-gray dark:prose-invert max-w-none">
           
           <!-- Newsletter Subscription Terms -->
@@ -20,7 +15,7 @@
             <h2 class="text-2xl font-semibold text-anvaya-blue dark:text-anvaya-light mb-4">
               1. Newsletter Subscription Terms
             </h2>
-            <div class="space-y-4 text-gray-700 dark:text-gray-300">
+            <div class="space-y-4 text-anvaya-ink/90 dark:text-gray-300">
               <p>
                 By subscribing to The Anvaya Bali newsletter, you agree to receive periodic emails containing:
               </p>
@@ -44,7 +39,7 @@
             <h2 class="text-2xl font-semibold text-anvaya-blue dark:text-anvaya-light mb-4">
               2. Data Collection and Privacy
             </h2>
-            <div class="space-y-4 text-gray-700 dark:text-gray-300">
+            <div class="space-y-4 text-anvaya-ink/90 dark:text-gray-300">
               <p>
                 <strong>Information We Collect:</strong> We collect your email address and may track email engagement metrics to improve our services.
               </p>
@@ -65,7 +60,7 @@
             <h2 class="text-2xl font-semibold text-anvaya-blue dark:text-anvaya-light mb-4">
               3. General Terms of Service
             </h2>
-            <div class="space-y-4 text-gray-700 dark:text-gray-300">
+            <div class="space-y-4 text-anvaya-ink/90 dark:text-gray-300">
               <p>
                 <strong>Acceptance:</strong> By using our services, you agree to be bound by these terms and conditions.
               </p>
@@ -86,7 +81,7 @@
             <h2 class="text-2xl font-semibold text-anvaya-blue dark:text-anvaya-light mb-4">
               4. Contact Information
             </h2>
-            <div class="space-y-4 text-gray-700 dark:text-gray-300">
+            <div class="space-y-4 text-anvaya-ink/90 dark:text-gray-300">
               <p>
                 For questions about these terms and conditions or to unsubscribe from our newsletter, please contact us:
               </p>
@@ -101,7 +96,7 @@
             <h3 class="text-lg font-semibold text-anvaya-blue dark:text-anvaya-light mb-3">
               Acknowledgment
             </h3>
-            <p class="text-gray-700 dark:text-gray-300">
+            <p class="text-anvaya-ink/90 dark:text-gray-300">
               By subscribing to our newsletter, you acknowledge that you have read, understood, and agree to be bound by these terms and conditions. If you do not agree to these terms, please do not subscribe to our newsletter.
             </p>
           </section>
@@ -112,7 +107,7 @@
       <!-- Back Button -->
       <div class="text-center mt-8">
         <button 
-          class="inline-flex items-center px-6 py-3 bg-anvaya-blue text-white rounded-xl hover:bg-anvaya-blue/90 focus:outline-none focus:ring-2 focus:ring-anvaya-blue transition-all duration-200 font-medium" 
+          class="inline-flex items-center px-6 py-3 bg-anvaya-blue text-white rounded-2xl hover:bg-anvaya-blue/90 focus:outline-none focus:ring-2 focus:ring-anvaya-blue transition-all duration-200 font-medium" 
           @click="$router.go(-1)"
         >
           <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -126,6 +121,7 @@
 </template>
 
 <script setup lang="ts">
+import PageHeader from "@/components/PageHeader.vue";
 // No additional logic needed for this static page
 </script>
 

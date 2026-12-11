@@ -35,7 +35,7 @@ onMounted(() => {
       <div
         v-for="offer in offers"
         :key="offer.id"
-        class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-anvaya-gray/10 dark:border-gray-700"
+        class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm border border-anvaya-ink/10 dark:border-gray-700"
       >
         <div class="relative h-48">
           <img
@@ -73,7 +73,7 @@ onMounted(() => {
             <div
               v-for="(detail, index) in offer.details"
               :key="index"
-              class="text-sm text-gray-600 dark:text-gray-400"
+              class="text-sm text-anvaya-ink/90 dark:text-gray-400"
             >
               {{ detail }}
             </div>
