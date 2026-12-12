@@ -25,8 +25,6 @@
     "vuedraggable": "^4.1.0"
   },
   "devDependencies": {
-    "@rollup/pluginutils": "^5.0.0",
-    "@surma/rollup-plugin-off-main-thread": "^2.1.0",
     "@tsconfig/node20": "^20.1.9",
     "@tsconfig/node22": "^22.0.0",
     "@types/js-cookie": "^3.0.6",
@@ -39,36 +37,16 @@
     "autoprefixer": "^10.4.17",
     "eslint": "^9.14.0",
     "eslint-plugin-vue": "^9.30.0",
-    "glob": "^10.3.10",
-    "magic-string": "^0.30.0",
     "postcss": "^8.4.35",
     "prettier": "^3.3.3",
     "rollup": "^4.9.0",
     "rollup-plugin-visualizer": "^6.0.3",
-    "sourcemap-codec": "^1.4.8",
-    "sucrase": "^3.34.0",
     "tailwindcss": "^3.4.1",
     "typescript": "~5.6.3",
     "vite": "^5.0.0",
-    "vue-tsc": "^2.1.10",
-    "web-push": "^3.6.7",
-    "workbox-build": "^7.3.0"
+    "vue-tsc": "^2.1.10"
   },
   "overrides": {
-    "esbuild": "^0.25.0",
-    "serialize-javascript": "^7.0.5",
-    "magic-string": {
-      "sourcemap-codec": "@jridgewell/sourcemap-codec"
-    },
-    "workbox-build": {
-      "magic-string": "^0.30.0",
-      "sourcemap-codec": "^1.4.8"
-    },
-    "@surma/rollup-plugin-off-main-thread": {
-      "magic-string": "^0.30.0"
-    }
-  },
-  "resolutions": {
-    "sourcemap-codec": "npm:@jridgewell/sourcemap-codec@^1.4.15"
+    "esbuild": "^0.25.0"
   }
 }
