@@ -14,6 +14,7 @@ export type DayPart = "day" | "night";
 const DAY_START_HOUR = 6;
 const NIGHT_START_HOUR = 18;
 const LEGACY_KEYS = ["darkMode", "festiveTheme"]; // old manual toggles, no longer used
+const FESTIVE_CACHE_KEY = "festiveThemeAvailable";
 
 function baliHour(date = new Date()): number {
   const h = new Intl.DateTimeFormat("en-GB", {
@@ -51,7 +52,8 @@ interface ThemeState {
 
 export const useThemeStore = defineStore("theme", {
   state: (): ThemeState => ({
-    festiveAvailable: false,
+    // Last known backoffice setting, so the splash screen can pick its look instantly.
+    festiveAvailable: localStorage.getItem(FESTIVE_CACHE_KEY) === "true",
     variant: dayPartFor(),
     timer: null,
     preview: previewFromUrl(),
@@ -77,6 +79,7 @@ export const useThemeStore = defineStore("theme", {
         const snap = await getDoc(doc(db, "settings", "general"));
         const data = snap.exists() ? snap.data() : {};
         this.festiveAvailable = data.festiveThemeAvailable === true;
+        localStorage.setItem(FESTIVE_CACHE_KEY, String(this.festiveAvailable));
       } catch (error) {
         console.error("[ThemeStore] Could not load festive setting:", error);
       }
