@@ -5,6 +5,7 @@ import typescriptParser from '@typescript-eslint/parser';
 import prettier from 'eslint-config-prettier';
 
 export default [
+  { ignores: ['dist/**', 'netlify/**'] },
   js.configs.recommended,
   ...vue.configs['flat/recommended'],
   {

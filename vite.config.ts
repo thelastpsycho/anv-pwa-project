@@ -19,10 +19,15 @@ export default defineConfig({
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
       },
       output: {
-        manualChunks: {
-          firebase: ["firebase/app", "firebase/firestore", "firebase/auth"],
-          "vue-vendor": ["vue", "vue-router", "pinia"],
-          leaflet: ["leaflet"],
+        manualChunks(id) {
+          if (id.includes("node_modules/firebase") || id.includes("node_modules/@firebase")) return "firebase";
+          if (
+            id.includes("node_modules/vue-router") ||
+            id.includes("node_modules/pinia") ||
+            /node_modules\/vue\//.test(id)
+          )
+            return "vue-vendor";
+          if (id.includes("node_modules/leaflet")) return "leaflet";
         },
       },
     },
